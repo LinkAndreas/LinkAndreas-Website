@@ -58,7 +58,7 @@ export default function Licenses() {
         <Image
           className={styles.licensesAppScreenshot}
           src={screenshot}
-          alt="Timity on iPhone and iPad"
+          alt="Licenses on the Mac"
         />
         <MacAppStoreBadge url="https://apps.apple.com/us/app/licenses/id1545822966" />
         <FeatureGrid>
