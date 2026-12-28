@@ -1,6 +1,6 @@
 # linkandreas.de
 
-[![Version](https://img.shields.io/badge/version-3.2.2-blue)](https://github.com/LinkAndreas/linkandreas.github.io/releases)
+[![Version](https://img.shields.io/badge/version-3.3.0-blue)](https://github.com/LinkAndreas/linkandreas.github.io/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Deploy to Hostinger VPS](https://github.com/LinkAndreas/linkandreas.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/LinkAndreas/linkandreas.github.io/actions/workflows/deploy.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
