@@ -1,4 +1,4 @@
-# Andreas Link's Portfolio:
+# linkandreas.de
 
 [![Version](https://img.shields.io/badge/version-3.2.2-blue)](https://github.com/LinkAndreas/linkandreas.github.io/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -6,62 +6,61 @@
 [![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 
-Welcome to my personal portfolio. This repository contains the source code for [linkandreas.de](https://www.linkandreas.de), built with Next.js and React. It serves as a hub for my mobile applications, technical articles, and professional publications.
+Source code of [linkandreas.de](https://www.linkandreas.de), the personal website of Andreas Link: a statically exported Next.js site with articles on software development, publications and the macOS app Licenses.
 
-## 🚀 Key Projects
+## Pages
 
-### [ImgZen](https://www.linkandreas.de/imgzen)
-**The Image Converter** — A native iOS/iPadOS application designed for effortless image format conversion.
-- Support for PNG, JPEG, TIFF, BMP, HEIC, and WebP.
-- Batch processing and privacy-focused local conversion.
+| Path | Page |
+|---|---|
+| [`/articles`](https://www.linkandreas.de/articles) | Technical articles (the start page forwards here) |
+| [`/licenses`](https://www.linkandreas.de/licenses) | Licenses, a macOS app to spot and export the licenses of dependencies |
+| [`/publications`](https://www.linkandreas.de/publications) | Publications |
+| [`/about`](https://www.linkandreas.de/about) | About Andreas Link |
+| [`/rss.xml`](https://www.linkandreas.de/rss.xml) | RSS feed of the articles |
 
-### [Timity](https://www.linkandreas.de/timity)
-**The missing Time Calculator** — An essential tool for calculating durations, event offsets, and solar times.
-- Event list tracking and duration calculation.
-- Integrated solar calculator for sunrise and sunset.
+## Development
 
----
+Requires Node.js 22.12 or newer and npm.
 
-## 🛠 Tech Stack
+```sh
+git clone https://github.com/LinkAndreas/linkandreas.github.io.git
+cd linkandreas.github.io
+npm run bootstrap   # install dependencies, including Chrome for Puppeteer
+npm run dev         # development server at http://localhost:3000
+npm run build       # static export to out/
+npm run clean       # remove build output and node_modules
+```
 
-- **Framework**: [Next.js](https://nextjs.org/)
-- **UI Library**: [React](https://reactjs.org/) & [React Bootstrap](https://react-bootstrap.github.io/)
-- **Styling**: CSS Modules
-- **Content**: Markdown (Remark/Rehype)
-- **Deployment**: GitHub Actions, GitHub Container Registry & Docker (Caddy) on a Hostinger VPS behind a Cloudflare Tunnel
+The build uses Puppeteer to render a link preview image for each article, so it needs a working Chrome. To use one that is already installed, set `PUPPETEER_EXECUTABLE_PATH`.
 
----
+## Where things live
 
-## 🏗 Setup & Development
+| Path | What |
+|---|---|
+| `src/pages/` | Pages, one file per route |
+| `src/components/` | Shared components, including the Markdown renderers |
+| `src/data/ArticleData.js` | Article list: ID, date, title and description |
+| `src/data/articles/` | Article text in Markdown |
+| `src/styles/` · `public/styles/` | CSS Modules · global styles |
+| `public/images/` | Images |
+| `docker/Caddyfile` | Web server: headers, caching and 404 page |
 
-### Prerequisites
+## Adding an article
 
-- Node.js (Latest LTS version recommended)
-- npm
+1. Write the text in `src/data/articles/<DD_MM_YYYY>.md` and put its images in `public/images/`.
+2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`.
+3. Run `npm run build`. It generates the preview image in `public/images/previews/` and updates `public/rss.xml`; commit both.
 
-### Instructions
+## Deployment
 
-1. **Clone the repository**:
-   ```sh
-   git clone https://github.com/LinkAndreas/linkandreas.github.io.git
-   cd linkandreas.github.io
-   ```
+Work happens on `develop`. A push to `master` runs [`deploy.yml`](.github/workflows/deploy.yml), which builds the Docker image, pushes it to GitHub Container Registry and restarts the container on a Hostinger VPS. There, Caddy serves the static files behind a Cloudflare Tunnel.
 
-2. **Install dependencies**:
-   ```sh
-   npm run bootstrap
-   ```
+To roll back, run this on the VPS with the commit SHA of an earlier deployment:
 
-3. **Run the development server**:
-   ```sh
-   npm run dev
-   ```
-   The site will be available at `http://localhost:3000`.
+```sh
+cd ~/linkandreas-website && TAG=<commit sha> docker compose up -d
+```
 
-4. **Clean the workspace**:
-   ```sh
-   npm run clean
-   ```
+## License
 
-
-Built with ❤️ by [Andreas Link](https://www.linkandreas.de).
+[MIT](LICENSE) © Andreas Link
