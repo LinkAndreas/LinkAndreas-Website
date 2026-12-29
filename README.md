@@ -53,7 +53,7 @@ The build uses Puppeteer to render a link preview image for each article, so it 
 
 ## Deployment
 
-Work happens on `develop`. A push to `master` runs [`deploy.yml`](.github/workflows/deploy.yml), which builds the Docker image, pushes it to GitHub Container Registry and restarts the container on a Hostinger VPS. There, Caddy serves the static files behind a Cloudflare Tunnel.
+Work happens on `develop`. A push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml), which builds the Docker image, pushes it to GitHub Container Registry and restarts the container on a Hostinger VPS. There, Caddy serves the static files behind a Cloudflare Tunnel.
 
 To roll back, run this on the VPS with the commit SHA of an earlier deployment:
 
