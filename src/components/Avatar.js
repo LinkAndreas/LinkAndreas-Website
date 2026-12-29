@@ -2,7 +2,7 @@ import React from "react";
 import Image from 'next/image'
 import styles from "../styles/Avatar.module.css";
 
-import avatarImage from "../../public/images/about_avatar.png";
+import avatarImage from "../../public/images/about_avatar.jpg";
 
 export default function Avatar() {
   return <div className={styles.avatarContainer}>
