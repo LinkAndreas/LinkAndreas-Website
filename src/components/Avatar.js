@@ -6,6 +6,6 @@ import avatarImage from "../../public/images/about_avatar.png";
 
 export default function Avatar() {
   return <div className={styles.avatarContainer}>
-    <Image className={styles.avatar__image} src={avatarImage} alt="Avatar Image" />
+    <Image className={styles.avatar__image} src={avatarImage} alt="Andreas Link" />
   </div>;
 }
