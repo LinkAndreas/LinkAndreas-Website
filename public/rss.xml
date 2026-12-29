@@ -4,8 +4,8 @@
         <description><![CDATA[linkandreas.de]]></description>
         <link>https://linkandreas.de</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Wed, 19 Aug 2026 06:23:37 GMT</lastBuildDate>
-        <atom:link href="https://linkandreas.de/rss" rel="self" type="application/rss+xml"/>
+        <lastBuildDate>Tue, 29 Dec 2026 10:18:54 GMT</lastBuildDate>
+        <atom:link href="https://linkandreas.de/rss.xml" rel="self" type="application/rss+xml"/>
         <item>
             <title><![CDATA[Mono-Repo Migration: Boosting Developer Productivity While Keeping Git History Intact]]></title>
             <description><![CDATA[Modularization is essential for scaling large software projects, enabling faster 

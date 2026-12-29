@@ -1,6 +1,6 @@
 import React from "react";
 import Head from "next/head";
-import { generateNextSeo } from "next-seo/pages";
+import { pageSeo } from "../../util/seo.js";
 import { articles } from "../../data/ArticleData.js";
 import ArticleItem from "../../components/ArticleItem.js";
 import styles from "../../styles/Articles.module.css";
@@ -11,26 +11,15 @@ export default function Articles() {
       <Head>
           {/* Next SEO tags */}
           {
-            generateNextSeo({
-              title: "Articles - Link Andreas",
-              description: "Articles about iOS Development.",
-              canonical: "https://www.linkandreas.de/articles",
-              openGraph: {
-                url: "https://www.linkandreas.de/articles",
-                title: "Articles - Link Andreas",
-                description: "Articles about iOS Development.",
-                images: [],
-                siteName: 'Andreas Link',
-              },
-              twitter: {
-                handle: '@handle',
-                site: '@site',
-                cardType: 'summary_large_image',
-              },
+            pageSeo({
+              title: "Articles on iOS and Swift Development – Andreas Link",
+              description: "Articles by Andreas Link on iOS and macOS development: SwiftUI, modular app architecture, networking, and automating tests and releases with GitHub Actions.",
+              path: "/articles",
             })
           }
       </Head>
       <div className={styles.articlesContainer}>
+        <h1 className="visually-hidden">Articles</h1>
         <div>
           {articles.map((article, index) => (
             <ArticleItem

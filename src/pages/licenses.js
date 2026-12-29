@@ -1,7 +1,7 @@
 import React from "react";
 import Image from 'next/image'
 import Head from "next/head";
-import { generateNextSeo } from "next-seo/pages";
+import { pageSeo, SITE_URL } from "../util/seo.js";
 import AppInfo from "../components/AppInfo.js";
 import MacAppStoreBadge from "../components/MacAppStoreBadge.js";
 import Feature from "../components/Feature.js";
@@ -22,30 +22,19 @@ export default function Licenses() {
       <Head>
         {/* Next SEO tags */}
         {
-          generateNextSeo({
-            title: "Licenses - Link Andreas",
-            description: "Spot and export licenses",
-            canonical: "https://www.linkandreas.de/licenses",
-            openGraph: {
-              url: "https://www.linkandreas.de/licenses",
-              title: "Licenses - Link Andreas",
-              description: "Spot and export licenses",
-              images: [
-                {
-                  url: "https://www.linkandreas.de/images/licenses_app.png",
-                  width: 2282,
-                  height: 1342,
-                  alt: 'Licenses Teaser Image',
-                  type: 'image/png',
-                }
-              ],
-              siteName: 'Andreas Link',
-            },
-            twitter: {
-              handle: '@handle',
-              site: '@site',
-              cardType: 'summary_large_image',
-            }
+          pageSeo({
+            title: "Licenses for Mac: Export Dependency Licenses – Andreas Link",
+            description: "Licenses is a macOS app that collects the licenses of your SwiftPM, Carthage and CocoaPods dependencies and exports them as a CSV spreadsheet.",
+            path: "/licenses",
+            images: [
+              {
+                url: `${SITE_URL}/images/licenses_app.png`,
+                width: 2282,
+                height: 1342,
+                alt: 'The Licenses app on the Mac',
+                type: 'image/png',
+              }
+            ],
           })
         }
       </Head>

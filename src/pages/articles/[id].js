@@ -4,7 +4,7 @@ import path from 'path';
 import puppeteer from 'puppeteer';
 import { promisify } from 'util';
 import Head from "next/head";
-import { generateNextSeo } from "next-seo/pages";
+import { authorJsonLd, jsonLd, pageSeo, SITE_URL } from "../../util/seo.js";
 import { articles } from "../../data/ArticleData.js";
 import generateLinkPreviewHTML from '../../util/LinkPreview.js';
 import ReactMarkdown from "react-markdown";
@@ -56,34 +56,31 @@ export async function getStaticProps({ params }) {
 }
 
 export default function Article({ article }) {
+  // Article IDs are their publication dates (YYYY-MM-DD).
+  const previewImage = `${SITE_URL}/images/previews/${article.id}.jpeg`;
+
   return (
     <>
       <Head>
           {/* Next SEO tags */}
           {
-            generateNextSeo({
+            pageSeo({
               title: article.title,
-              description: article.description,
-              canonical: "https://www.linkandreas.de/articles/" + article.id,
-              openGraph: {
-                url: "https://www.linkandreas.de/articles/" + article.id,
-                title: article.title,
-                description: article.description,
-                images: [
-                  {
-                    url: `https://www.linkandreas.de/images/previews/${article.id}.jpeg`,
-                    width: 1200,
-                    height: 630,
-                    alt: 'Link Preview Image',
-                  }
-                ],
-                siteName: 'Andreas Link',
-              },
-              twitter: {
-                handle: '@handle',
-                site: '@site',
-                cardType: 'summary_large_image',
-              }
+              description: article.metaDescription,
+              path: `/articles/${article.id}`,
+              images: [{ url: previewImage, width: 1200, height: 630, alt: article.title }],
+              article: { publishedTime: article.id, authors: [`${SITE_URL}/about`] },
+            })
+          }
+          {
+            jsonLd({
+              "@type": "BlogPosting",
+              headline: article.title,
+              description: article.metaDescription,
+              image: previewImage,
+              datePublished: article.id,
+              author: authorJsonLd,
+              mainEntityOfPage: `${SITE_URL}/articles/${article.id}`,
             })
           }
       </Head>
