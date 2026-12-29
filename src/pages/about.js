@@ -16,7 +16,7 @@ export default function About() {
         {
           pageSeo({
             title: "About – Andreas Link",
-            description: "Andreas Link is a Senior Software Engineer at adesso mobile solutions in Germany, with a Master of Science from RWTH Aachen University.",
+            description: "Andreas Link is a Senior Software Engineer at adesso SE in Germany, with a Master of Science from RWTH Aachen University.",
             path: "/about",
           })
         }
@@ -24,7 +24,7 @@ export default function About() {
           jsonLd({
             ...authorJsonLd,
             jobTitle: "Senior Software Engineer",
-            worksFor: { "@type": "Organization", name: "adesso mobile solutions GmbH" },
+            worksFor: { "@type": "Organization", name: "adesso SE" },
             alumniOf: { "@type": "CollegeOrUniversity", name: "RWTH Aachen University" },
           })
         }
@@ -38,7 +38,7 @@ export default function About() {
               icon={companyIcon}
               alt="company"
               title="Senior Software Engineer"
-              subtitle="at adesso mobile solutions GmbH, Germany"
+              subtitle="at adesso SE, Germany"
             />
             <BibliographyEntry
               icon={academicIcon}
