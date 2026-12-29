@@ -33,3 +33,15 @@
 .biography>div {
   margin-bottom: 20px;
 }
+
+@media only screen and (min-width: 800px) {
+  .aboutContent {
+    flex-direction: row;
+    gap: 64px;
+  }
+
+  .biography {
+    align-items: flex-start;
+    padding-top: 20px;
+  }
+}
