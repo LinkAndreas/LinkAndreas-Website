@@ -1,6 +1,6 @@
 import React from "react";
 import Head from "next/head";
-import { generateNextSeo } from "next-seo/pages";
+import { pageSeo } from "../util/seo.js";
 import PublicationItem from "../components/PublicationItem";
 import styles from "../styles/Publications.module.css";
 
@@ -10,24 +10,15 @@ export default function Publications() {
       <Head>
           {/* Next SEO tags */}
           {
-            generateNextSeo({
-              title:"Publications - Link Andreas",
-              canonical: "https://www.linkandreas.de/publications",
-              openGraph: {
-                url: "https://www.linkandreas.de/publications",
-                title: "Publications - Link Andreas",
-                images: [],
-                siteName: 'Andreas Link',
-              },
-              twitter: {
-                handle: '@handle',
-                site: '@site',
-                cardType: 'summary_large_image',
-              }
+            pageSeo({
+              title: "Publications – Andreas Link",
+              description: "Publications by Andreas Link on human-computer interaction: force input and back-to-front pinching on mobile devices, published at CHI and MobileHCI.",
+              path: "/publications",
             })
           }
       </Head>
       <div className={styles.publicationsContainer}>
+        <h1 className="visually-hidden">Publications</h1>
         <div>
           <h2>2018</h2>
           <PublicationItem

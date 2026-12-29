@@ -1,6 +1,6 @@
 import React from "react";
 import Head from "next/head";
-import { generateNextSeo } from "next-seo/pages";
+import { authorJsonLd, jsonLd, pageSeo } from "../util/seo.js";
 import Avatar from "../components/Avatar.js";
 import BibliographyEntry from "../components/BibliographyEntry.js";
 import styles from "../styles/About.module.css";
@@ -14,24 +14,23 @@ export default function About() {
       <Head>
         {/* Next SEO tags */}
         {
-          generateNextSeo({
-            title:"About - Link Andreas",
-            canonical: "https://www.linkandreas.de/publications",
-            openGraph: {
-              url: "https://www.linkandreas.de/publications",
-              title: "About - Link Andreas",
-              images: [],
-              siteName: 'Andreas Link',
-            },
-            twitter: {
-              handle: '@handle',
-              site: '@site',
-              cardType: 'summary_large_image',
-            }
+          pageSeo({
+            title: "About – Andreas Link",
+            description: "Andreas Link is a Senior Software Engineer at adesso mobile solutions in Germany, with a Master of Science from RWTH Aachen University.",
+            path: "/about",
+          })
+        }
+        {
+          jsonLd({
+            ...authorJsonLd,
+            jobTitle: "Senior Software Engineer",
+            worksFor: { "@type": "Organization", name: "adesso mobile solutions GmbH" },
+            alumniOf: { "@type": "CollegeOrUniversity", name: "RWTH Aachen University" },
           })
         }
       </Head>
       <div className={styles.aboutContainer}>
+        <h1 className="visually-hidden">About Andreas Link</h1>
         <div className={styles.aboutContent}>
           <Avatar />
           <div className={styles.biography}>

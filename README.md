@@ -6,17 +6,17 @@
 [![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 
-Source code of [linkandreas.de](https://www.linkandreas.de), the personal website of Andreas Link: a statically exported Next.js site with articles on software development, publications and the macOS app Licenses.
+Source code of [linkandreas.de](https://linkandreas.de), the personal website of Andreas Link: a statically exported Next.js site with articles on software development, publications and the macOS app Licenses.
 
 ## Pages
 
 | Path | Page |
 |---|---|
-| [`/articles`](https://www.linkandreas.de/articles) | Technical articles (the start page forwards here) |
-| [`/licenses`](https://www.linkandreas.de/licenses) | Licenses, a macOS app to spot and export the licenses of dependencies |
-| [`/publications`](https://www.linkandreas.de/publications) | Publications |
-| [`/about`](https://www.linkandreas.de/about) | About Andreas Link |
-| [`/rss.xml`](https://www.linkandreas.de/rss.xml) | RSS feed of the articles |
+| [`/articles`](https://linkandreas.de/articles) | Technical articles (the start page forwards here) |
+| [`/licenses`](https://linkandreas.de/licenses) | Licenses, a macOS app to spot and export the licenses of dependencies |
+| [`/publications`](https://linkandreas.de/publications) | Publications |
+| [`/about`](https://linkandreas.de/about) | About Andreas Link |
+| [`/rss.xml`](https://linkandreas.de/rss.xml) | RSS feed of the articles |
 
 ## Development
 
@@ -48,8 +48,8 @@ The build uses Puppeteer to render a link preview image for each article, so it 
 ## Adding an article
 
 1. Write the text in `src/data/articles/<DD_MM_YYYY>.md` and put its images in `public/images/`.
-2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`.
-3. Run `npm run build`. It generates the preview image in `public/images/previews/` and updates `public/rss.xml`; commit both.
+2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`. Its `metaDescription` (up to about 155 characters) is the text shown in search results.
+3. Run `npm run build`. It generates the preview image in `public/images/previews/` and updates `public/rss.xml` and `public/sitemap.xml`; commit all three.
 
 ## Deployment
 

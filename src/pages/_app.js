@@ -37,13 +37,10 @@ export default function MyApp({ Component, pageProps }) {
             openGraph: {
               type: 'website',
               locale: 'en_US',
-              url: 'https://www.linkandreas.de/',
               siteName: 'Andreas Link',
               images: []
             },
             twitter: {
-              handle: '@handle',
-              site: '@site',
               cardType: 'summary_large_image',
             },
           })

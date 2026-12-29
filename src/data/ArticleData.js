@@ -13,6 +13,7 @@ const articles = [
         date: rfc822Date(new Date('2025-04-25')),
         markdown: article7,
         title: 'Mono-Repo Migration: Boosting Developer Productivity While Keeping Git History Intact',
+        metaDescription: 'How to move several repositories into one mono-repo without losing Git history, with a Python script that automates the migration.',
         description: `Modularization is essential for scaling large software projects, enabling faster 
             development and better maintainability. However, when modules are split across multiple 
             repositories, developer productivity can suffer due to the overhead of coordinating changes 
@@ -24,6 +25,7 @@ const articles = [
         date: rfc822Date(new Date('2024-03-16')),
         markdown: article6,
         title: 'Networking for Large-Scale iOS Applications',
+        metaDescription: 'A lightweight approach to networking in modular iOS apps: how independent features can share a networking layer without depending on each other.',
         description: `Networking serves as the backbone of mobile applications, 
             facilitating seamless communication and enabling rich user experiences. 
             However, it also introduces complexity, especially when dealing with 
@@ -40,6 +42,7 @@ const articles = [
         date: rfc822Date(new Date('2023-04-17')),
         markdown: article5,
         title: 'Automating your iOS App Development Workflow: Continuous Deployment with GitHub Actions',
+        metaDescription: 'Deploy iOS apps to App Store Connect with GitHub Actions: signing certificates, provisioning profiles and build numbers, automated from start to finish.',
         description: `In agile software development, continuous deployment is key to collect 
             user feedback leading to more reliable and successful iOS apps. Still, deploying to 
             AppStore Connect is challenging due to managing signing certificates, provisioning profiles, 
@@ -51,6 +54,7 @@ const articles = [
         date: rfc822Date(new Date('2023-04-10')),
         markdown: article4,
         title: 'Automating your iOS App Development Workflow: Continuous Testing with GitHub Actions',
+        metaDescription: 'Run the tests of your iOS app automatically on every pull request with GitHub Actions, as part of a continuous integration workflow.',
         description: `Are you striving to iterate quickly to deliver new features,
             all while ensuring the reliability and performance of your iOS application? 
             Efficient workflows are key to achieving this goal. In this article, we'll explore 
@@ -62,6 +66,7 @@ const articles = [
         date: rfc822Date(new Date('2022-11-13')),
         markdown: article3,
         title: 'Story Numbers in Commit Messages: Leveraging the power of Git Hooks',
+        metaDescription: 'Use a Git commit hook to derive the story number from the branch name and add it to every commit message automatically.',
         description: `Especially in large software projects with many developers involved,
             it is best practice to include the story number from the ticket system
             like Jira or Azure DevOps in every commit. This will let you refer to
@@ -76,6 +81,7 @@ const articles = [
         date: rfc822Date(new Date('2022-03-16')),
         markdown: article2,
         title: 'AsyncResourceView: Simplified Resource Loading',
+        metaDescription: 'AsyncResourceView is a reusable SwiftUI component that handles loading and error states when fetching asynchronous data, including retry.',
         description: `Modern apps heavily rely on resources that are received
             over the network, and hence may be affected by connectivity issues
             or data loss. If, for example, you travel by train within Germany,
@@ -95,6 +101,7 @@ const articles = [
         date: rfc822Date(new Date(`2021-03-09`)),
         markdown: article1,
         title: 'Building a native macOS app using SwiftUI and Combine',
+        metaDescription: 'How Licenses was built: a native macOS app with SwiftUI and Combine that collects the licenses of your dependencies and exports them as CSV.',
         description: `Have you ever been asked to put together the list of licenses 
             of all frameworks that are used within your iOS, iPad OS, or
             macOS app? Manually completing this task quickly becomes
