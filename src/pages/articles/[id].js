@@ -12,6 +12,7 @@ import CodeRenderer from "../../components/CodeRenderer.js";
 import ImageRenderer from "../../components/ImageRenderer.js";
 import ParagraphRenderer from "../../components/ParagraphRenderer.js";
 import TableRenderer from "../../components/TableRenderer.js";
+import ArticlePager from "../../components/ArticlePager.js";
 import gfm from 'remark-gfm';
 import styles from "../../styles/[id].module.css";
 
@@ -37,7 +38,8 @@ const writeFile = promisify(fs.writeFile);
 
 export async function getStaticProps({ params }) {
   const id = params.id
-  const article = articles.find(article => article.id === id);
+  const index = articles.findIndex(article => article.id === id);
+  const article = articles[index];
   const html = generateLinkPreviewHTML(article.title);
   const browser = await puppeteer.launch({ headless: "new", args: ['--no-sandbox', '--disable-setuid-sandbox'] });
 
@@ -49,13 +51,18 @@ export async function getStaticProps({ params }) {
     const imagePath = path.join(process.cwd(), 'public', 'images', 'previews', `${id}.jpeg`);
     await writeFile(imagePath, image);
 
-    return { props: { article: article } };
+    // The list is sorted newest first.
+    return { props: { article, newer: teaser(articles[index - 1]), older: teaser(articles[index + 1]) } };
   } finally {
     await browser.close();
   }
 }
 
-export default function Article({ article }) {
+function teaser(article) {
+  return article ? { id: article.id, title: article.title } : null;
+}
+
+export default function Article({ article, newer, older }) {
   // Article IDs are their publication dates (YYYY-MM-DD).
   const previewImage = `${SITE_URL}/images/previews/${article.id}.jpeg`;
 
@@ -101,6 +108,7 @@ export default function Article({ article }) {
           <h1>Article not found.</h1>
         )}
       </div>
+      <ArticlePager newer={newer} older={older} />
     </>
   );
 }
