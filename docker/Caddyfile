@@ -34,6 +34,10 @@
 	@licenses path /licenses /licenses/ /licenses.html
 	redir @licenses https://licenses.linkandreas.de/ permanent
 
+	# The German name of the legal notice.
+	@impressum path /impressum /impressum/
+	redir @impressum /imprint permanent
+
 	# The export writes /about as about.html, like GitHub Pages resolved it.
 	try_files {path} {path}.html {path}/index.html
 	file_server

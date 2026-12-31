@@ -17,6 +17,7 @@ The site is built with [Next.js](https://nextjs.org) and React and exported as s
 | [`/apps`](https://linkandreas.de/apps) | Apps, with links to the App Store and their websites |
 | [`/publications`](https://linkandreas.de/publications) | Research papers and theses |
 | [`/about`](https://linkandreas.de/about) | About Andreas Link |
+| [`/imprint`](https://linkandreas.de/imprint) | Legal notice in English and German; `/impressum` redirects here |
 | [`/rss.xml`](https://linkandreas.de/rss.xml) | RSS feed of the articles |
 
 `/licenses` redirects to [licenses.linkandreas.de](https://licenses.linkandreas.de), the website of the Mac app Licenses.
@@ -41,19 +42,19 @@ The build uses Puppeteer to render the link preview images, so it needs a workin
 | Path | What |
 |---|---|
 | `src/pages/` | Pages, one file per route |
-| `src/components/` | Shared components, including the Markdown renderers |
+| `src/components/` | Shared components, such as menu, footer and list items |
 | `src/data/AppData.js` | App list: name, links, icon, platforms and description |
 | `src/data/ArticleData.js` | Article list: ID, date, title and description |
 | `src/data/PublicationData.js` | Publication list: papers and theses with their links |
 | `src/data/articles/` | Article text in Markdown |
-| `src/util/` | Search engine metadata and the template of the link preview images |
+| `src/util/` | Article Markdown to HTML, search engine metadata and the template of the link preview images |
 | `src/styles/` · `public/styles/` | CSS Modules · global styles |
 | `public/images/` | Images |
 | `docker/Caddyfile` | Web server: headers, caching, redirects and 404 page |
 
 ## Adding an article
 
-1. Write the text in `src/data/articles/<DD_MM_YYYY>.md` and put its images in `public/images/`.
+1. Write the text in `src/data/articles/<DD_MM_YYYY>.md` and put its images in `public/images/`, as WebP up to 1600 pixels wide. Code blocks are highlighted during the build.
 2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`. In a `title` such as "Topic: Details", the details become the subtitle of the link preview image. Its `metaDescription` (up to about 155 characters) is the text shown in search results.
 3. Run `npm run build`. It generates the link preview image in `public/images/previews/` and updates `public/rss.xml` and `public/sitemap.xml`; commit all three.
 
