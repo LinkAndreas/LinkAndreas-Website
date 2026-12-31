@@ -1,6 +1,6 @@
 const RWTH = "https://hci.rwth-aachen.de";
 
-/** All publications by kind, newest first. `pdfSize` is in MB. */
+/** All publications by kind, newest first. */
 const publicationCategories = [
   {
     title: "Conference papers",
@@ -15,7 +15,6 @@ const publicationCategories = [
         summary: "Lets people pick a value, such as a time, by pressing the screen and rolling the thumb. It fits into a single table row, a fifth of the height of the iOS picker, without losing accuracy.",
         doi: "10.1145/3173574.3174235",
         pdf: `${RWTH}/publications/corsten2018a.pdf`,
-        pdfSize: 22,
         video: "https://www.youtube.com/watch?v=iEsG7iSzdH0",
         bibTeX: `${RWTH}/bibtex?cite=corsten2018a`,
       },
@@ -28,7 +27,6 @@ const publicationCategories = [
         summary: "Measures how precisely people touch a phone while looking at another screen, guided only by a finger on the back, and how large buttons must be to be hit 96% of the time.",
         doi: "10.1145/2935334.2935371",
         pdf: `${RWTH}/publications/corsten2016a.pdf`,
-        pdfSize: 4,
         bibTeX: `${RWTH}/bibtex?cite=corsten2016a`,
       },
     ],
@@ -43,7 +41,6 @@ const publicationCategories = [
         venue: "Master’s thesis, RWTH Aachen University",
         summary: "Pressing harder can only change a value in one direction. The thesis proposes eighteen designs that work in both, and the two best reach an accuracy of almost 99%.",
         pdf: `${RWTH}/publications/link2017a.pdf`,
-        pdfSize: 18,
         bibTeX: `${RWTH}/bibtex?cite=link2017a`,
       },
       {
@@ -53,7 +50,6 @@ const publicationCategories = [
         venue: "Bachelor’s thesis, RWTH Aachen University",
         summary: "Uses 18,000 measurements to model how far the thumb lands from the finger on the back of a phone. Correcting for this allows 10% smaller buttons at the same accuracy.",
         pdf: `${RWTH}/publications/link2015a.pdf`,
-        pdfSize: 41,
         bibTeX: `${RWTH}/bibtex?cite=link2015a`,
       },
     ],
