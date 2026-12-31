@@ -1,0 +1,66 @@
+.appItem {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.icon {
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+.appItem h3 {
+  font-size: 1.25em;
+}
+
+.appItem a {
+  color: white;
+  text-decoration: none;
+}
+
+/* The whole entry is clickable. */
+.appItem a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.appItem:hover a {
+  color: #f77f00;
+}
+
+.appItem a:focus-visible {
+  outline: none;
+}
+
+.appItem:has(a:focus-visible) {
+  outline: 2px solid #f77f00;
+  outline-offset: 10px;
+  border-radius: 4px;
+}
+
+.appItem .platforms {
+  padding-top: 4px;
+  font-size: 0.85em;
+  color: #f77f00;
+}
+
+.appItem .description {
+  padding-top: 6px;
+  font-size: 1em;
+  line-height: 28px;
+  color: #aaa;
+}
+
+@media only screen and (max-width: 500px) {
+  .appItem {
+    gap: 16px;
+  }
+
+  .icon {
+    width: 56px;
+    height: 56px;
+  }
+}
