@@ -16,10 +16,24 @@
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
+  /* Like buttons: a tap or long press highlights them, but never selects their text. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.15s;
 }
 
-.linkButtons a:hover {
-  background-color: #3a3a3a;
+/* Only with a mouse: after a tap, touch screens would keep the hover color. */
+@media (hover: hover) {
+  .linkButtons a:hover {
+    background-color: #3a3a3a;
+  }
+}
+
+.linkButtons a:active {
+  background-color: #4a4a4a;
+  transition-duration: 0s;
 }
 
 .linkButtons a:focus-visible {
@@ -32,8 +46,14 @@
   color: #ff9a2e;
 }
 
-.linkButtons .primary:hover {
-  background-color: #4d2a08;
+@media (hover: hover) {
+  .linkButtons .primary:hover {
+    background-color: #4d2a08;
+  }
+}
+
+.linkButtons .primary:active {
+  background-color: #663a0d;
 }
 
 /* 44px high, easy to tap. */
