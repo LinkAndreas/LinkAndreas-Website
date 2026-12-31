@@ -3,12 +3,14 @@
   width: 280px;
   max-width: 100%;
   height: auto;
-  margin-top: 20px;
   border-radius: 16px;
 }
 
-@media only screen and (min-width: 800px) {
+@media only screen and (max-width: 700px) {
   .avatarContainer img {
-    width: 340px;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 8%;
   }
 }
