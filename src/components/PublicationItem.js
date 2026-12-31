@@ -3,10 +3,10 @@ import { AUTHOR } from "../util/seo.js";
 import LinkButtons from "./LinkButtons.js";
 import styles from "../styles/PublicationItem.module.css";
 
-export default function PublicationItem({ year, title, authors, venue, award, summary, doi, pdf, pdfSize, video, bibTeX }) {
+export default function PublicationItem({ year, title, authors, venue, award, summary, doi, pdf, video, bibTeX }) {
   const doiUrl = doi && `https://doi.org/${doi}`;
   const links = [
-    { label: `PDF, ${pdfSize} MB`, href: pdf, primary: true },
+    { label: "PDF", href: pdf, primary: true },
     doiUrl && { label: "ACM", href: doiUrl, ariaLabel: "ACM Digital Library" },
     video && { label: "Video", href: video },
     { label: "BibTeX", href: bibTeX },
