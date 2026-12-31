@@ -1,47 +1,107 @@
-.aboutContainer {
-  display: flex;
-  flex-flow: column nowrap;
-  justify-content: center;
-  align-items: center;
-  max-width: 1024px;
-  margin-left: 8%;
-  margin-right: 8%;
+.about {
+  width: 100%;
+  max-width: 800px;
 }
 
-.aboutContent {
-  display: flex;
-  flex-flow: column nowrap;
-  justify-content: center;
-  align-items: center;
+.intro {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  column-gap: 40px;
+  align-items: start;
 }
 
-.biography {
-  display: flex;
-  flex-flow: column nowrap;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: #aaa;
-  padding-top: 60px;
-  padding-bottom: 10px;
+.text p {
+  padding-bottom: 14px;
+  font-size: 1em;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: #b3b3b3;
 }
 
-.biography b {
+.text .role {
+  padding-bottom: 0;
+  font-weight: 600;
+  color: #e0e2e4;
+}
+
+.text .location {
+  padding-bottom: 20px;
+  color: #8c8c8c;
+}
+
+.about p a {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #8c8c8c;
+  text-underline-offset: 3px;
+}
+
+.about p a:hover {
+  color: #f77f00;
+  text-decoration-color: currentColor;
+}
+
+.about p a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.about section {
+  margin-top: 48px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #262626;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 1.25em;
+}
+
+.sectionHeader p {
+  font-size: 0.875em;
+  color: #8c8c8c;
+}
+
+.degrees {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 24px 0 0;
+  list-style: none;
+}
+
+.degrees h3 {
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.4;
   color: white;
 }
 
-.biography>div {
-  margin-bottom: 20px;
+.degrees p {
+  padding-top: 4px;
+  font-size: 0.875em;
+  line-height: 1.5;
+  color: #8c8c8c;
 }
 
-@media only screen and (min-width: 800px) {
-  .aboutContent {
-    flex-direction: row;
-    gap: 64px;
+@media only screen and (max-width: 700px) {
+  .intro {
+    display: block;
   }
 
-  .biography {
-    align-items: flex-start;
-    padding-top: 20px;
+  .text {
+    padding-top: 28px;
+  }
+
+  .degrees {
+    grid-template-columns: 1fr;
   }
 }

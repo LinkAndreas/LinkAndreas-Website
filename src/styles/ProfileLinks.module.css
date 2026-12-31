@@ -1,0 +1,56 @@
+.profileLinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 44px high, easy to tap. */
+.profileLinks a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: white;
+  font-size: 0.9375em;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profileLinks span {
+  text-decoration: underline;
+  text-decoration-color: #8c8c8c;
+  text-underline-offset: 3px;
+}
+
+.profileLinks a:hover {
+  color: #f77f00;
+}
+
+.profileLinks a:hover span {
+  text-decoration-color: currentColor;
+}
+
+.profileLinks a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.profileLinks svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+@media only screen and (max-width: 340px) {
+  .profileLinks {
+    column-gap: 16px;
+  }
+
+  .profileLinks a {
+    gap: 7px;
+    font-size: 0.875em;
+  }
+}
