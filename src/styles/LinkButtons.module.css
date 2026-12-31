@@ -1,0 +1,52 @@
+.linkButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.linkButtons a {
+  min-width: 92px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background-color: #262626;
+  color: #e0e2e4;
+  font-size: 0.875em;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.linkButtons a:hover {
+  background-color: #3a3a3a;
+}
+
+.linkButtons a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.linkButtons .primary {
+  background-color: #331c05;
+  color: #ff9a2e;
+}
+
+.linkButtons .primary:hover {
+  background-color: #4d2a08;
+}
+
+/* 44px high, easy to tap. */
+@media only screen and (max-width: 700px) {
+  .linkButtons a {
+    padding: 12px 16px;
+    border-radius: 22px;
+  }
+}
+
+@media only screen and (max-width: 340px) {
+  .linkButtons a {
+    min-width: 0;
+    padding: 12px;
+  }
+}
