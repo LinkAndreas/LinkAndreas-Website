@@ -1,5 +1,4 @@
 .appItem {
-  position: relative;
   display: flex;
   gap: 24px;
   align-items: flex-start;
@@ -13,38 +12,13 @@
 
 .appItem h3 {
   font-size: 1.25em;
-}
-
-.appItem a {
   color: white;
-  text-decoration: none;
-}
-
-/* The whole entry is clickable. */
-.appItem a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.appItem:hover a {
-  color: #f77f00;
-}
-
-.appItem a:focus-visible {
-  outline: none;
-}
-
-.appItem:has(a:focus-visible) {
-  outline: 2px solid #f77f00;
-  outline-offset: 10px;
-  border-radius: 4px;
 }
 
 .appItem .platforms {
   padding-top: 4px;
   font-size: 0.85em;
-  color: #f77f00;
+  color: #8c8c8c;
 }
 
 .appItem .description {
@@ -52,6 +26,23 @@
   font-size: 1em;
   line-height: 28px;
   color: #aaa;
+}
+
+.appItem .links {
+  display: flex;
+  gap: 28px;
+  padding-top: 4px;
+  font-size: 1em;
+}
+
+/* The padding makes the links easy to tap. */
+.appItem .links a {
+  padding: 8px 0;
+  text-underline-offset: 4px;
+}
+
+.appItem .links a:hover {
+  color: white;
 }
 
 @media only screen and (max-width: 500px) {
