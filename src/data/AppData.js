@@ -8,10 +8,10 @@ import terraDeltaIcon from "../../public/images/apps_terradelta.webp";
 import lidarZenIcon from "../../public/images/apps_lidarzen.webp";
 import peekGlassIcon from "../../public/images/apps_peekglass.webp";
 
-/** All apps by purpose. Remove `comingSoon` from an app when it is released. */
+/** All apps by availability. Move an app out of "Coming soon" when it is released. */
 const appCategories = [
   {
-    title: "For every day",
+    title: "In the App Store",
     apps: [
       {
         name: "Breathia",
@@ -34,26 +34,6 @@ const appCategories = [
         platforms: "iPhone and iPad",
         description: "Converts photos and images between JPEG, HEIC, WebP, PNG, TIFF and BMP, many at once and entirely on your device.",
       },
-    ],
-  },
-  {
-    title: "For developers",
-    apps: [
-      {
-        name: "Storyframe",
-        url: "https://screenshots.linkandreas.de",
-        icon: storyframeIcon,
-        platforms: "Web",
-        description: "Turns raw app screenshots into App Store screenshots with device frames and headlines, for every device and language.",
-      },
-      {
-        name: "PeekGlass",
-        url: "https://peekglass.linkandreas.de",
-        icon: peekGlassIcon,
-        platforms: "Mac",
-        comingSoon: true,
-        description: "Mirrors your iPhone or iPad on your Mac inside a realistic device frame, for screenshots and recordings.",
-      },
       {
         name: "Licenses",
         url: "https://licenses.linkandreas.de",
@@ -64,15 +44,21 @@ const appCategories = [
     ],
   },
   {
-    title: "For work",
+    title: "On the web",
     apps: [
       {
-        name: "LidarZen",
-        url: "https://lidarzen.linkandreas.de",
-        icon: lidarZenIcon,
-        platforms: "iPhone and iPad",
-        comingSoon: true,
-        description: "Scans a whole floor with the LiDAR Scanner and turns it into a floor plan, the living area and a 3D model.",
+        name: "Storyframe",
+        url: "https://screenshots.linkandreas.de",
+        icon: storyframeIcon,
+        platforms: "Web",
+        description: "Turns raw app screenshots into App Store screenshots with device frames and headlines, for every device and language.",
+      },
+      {
+        name: "Tandem",
+        url: "https://tandem.linkandreas.de",
+        icon: tandemIcon,
+        platforms: "Web",
+        description: "Assigns feedback partners in a team, round after round, without repeating a pair.",
       },
       {
         name: "TerraDelta",
@@ -81,12 +67,24 @@ const appCategories = [
         platforms: "Web",
         description: "Compares two aerial photos of the same area and uses AI to find what has changed, such as new buildings and roads.",
       },
+    ],
+  },
+  {
+    title: "Coming soon",
+    apps: [
       {
-        name: "Tandem",
-        url: "https://tandem.linkandreas.de",
-        icon: tandemIcon,
-        platforms: "Web",
-        description: "Assigns feedback partners in a team, round after round, without repeating a pair.",
+        name: "LidarZen",
+        url: "https://lidarzen.linkandreas.de",
+        icon: lidarZenIcon,
+        platforms: "iPhone and iPad",
+        description: "Scans a whole floor with the LiDAR Scanner and turns it into a floor plan, the living area and a 3D model.",
+      },
+      {
+        name: "PeekGlass",
+        url: "https://peekglass.linkandreas.de",
+        icon: peekGlassIcon,
+        platforms: "Mac",
+        description: "Mirrors your iPhone or iPad on your Mac inside a realistic device frame, for screenshots and recordings.",
       },
     ],
   },
