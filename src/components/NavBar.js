@@ -1,7 +1,7 @@
 import React from "react";
-import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { Container, Navbar, Nav } from "react-bootstrap";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import styles from "../styles/NavBar.module.css";
 
 const navItems = [
   { label: "Articles", href: "/articles" },
@@ -13,28 +13,26 @@ const navItems = [
 export default function NavBar() {
   const { pathname } = useRouter();
 
-  function isActive(href) {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(href + "/");
+  /** "page" for the page itself, "true" for a page below it, such as an article. */
+  function ariaCurrent(href) {
+    if (pathname === href) return "page";
+    return pathname.startsWith(`${href}/`) ? "true" : undefined;
   }
 
   return (
-    <Container fluid>
-      <Navbar collapseOnSelect expand="md" bg="transparent" variant="dark">
-        <Navbar.Brand as={Link} href="/articles">
-          Andreas Link
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ml-auto">
+    <header className={styles.header}>
+      <div className={styles.navBar}>
+        <Link className={styles.name} href="/articles">Andreas Link</Link>
+        <nav aria-label="Main">
+          <ul>
             {navItems.map(({ label, href }) => (
-              <Nav.Link key={href} as={Link} href={href} active={isActive(href)}>
-                {label}
-              </Nav.Link>
+              <li key={href}>
+                <Link href={href} aria-current={ariaCurrent(href)}>{label}</Link>
+              </li>
             ))}
-          </Nav>
-        </Navbar.Collapse>
-      </Navbar>
-    </Container>
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }

@@ -6,7 +6,6 @@ import Footer from "../components/Footer.js";
 import styles from "../styles/App.module.css";
 
 import "bootstrap/dist/css/bootstrap.min.css";
-import "../../public/styles/navBar.css";
 import "../../public/styles/code.css";
 import "../../public/styles/styles.css";
 
@@ -14,9 +13,9 @@ function DefaultLayout({ children }) {
   return (
     <div className={styles.appContainer}>
       <NavBar />
-      <div className={styles.content}>
+      <main className={styles.content}>
         {children}
-      </div>
+      </main>
       <Footer />
     </div>
   );
