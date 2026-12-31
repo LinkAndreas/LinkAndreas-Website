@@ -16,7 +16,7 @@ export default function Footer() {
 
       <p className={styles.legal}>
         <Link href="/imprint">Legal Notice</Link>
-        <a href="https://www.iubenda.com/privacy-policy/86928215">Privacy Policy</a>
+        <Link href="/privacy">Privacy Policy</Link>
       </p>
     </footer>
   );
