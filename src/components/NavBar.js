@@ -5,6 +5,7 @@ import { Container, Navbar, Nav } from "react-bootstrap";
 
 const navItems = [
   { label: "Articles", href: "/articles" },
+  { label: "Apps", href: "/apps" },
   { label: "Publications", href: "/publications" },
   { label: "About", href: "/about" },
 ];

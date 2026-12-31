@@ -6,13 +6,14 @@
 [![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 
-Source code of [linkandreas.de](https://linkandreas.de), the personal website of Andreas Link: a statically exported Next.js site with articles on software development and publications. The macOS app Licenses has [its own website](https://licenses.linkandreas.de).
+Source code of [linkandreas.de](https://linkandreas.de), the personal website of Andreas Link: a statically exported Next.js site with articles on software development, apps and publications.
 
 ## Pages
 
 | Path | Page |
 |---|---|
 | [`/articles`](https://linkandreas.de/articles) | Technical articles (the start page forwards here) |
+| [`/apps`](https://linkandreas.de/apps) | All apps, with links to their websites |
 | [`/publications`](https://linkandreas.de/publications) | Publications |
 | [`/about`](https://linkandreas.de/about) | About Andreas Link |
 | [`/rss.xml`](https://linkandreas.de/rss.xml) | RSS feed of the articles |
