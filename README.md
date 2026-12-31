@@ -18,6 +18,7 @@ The site is built with [Next.js](https://nextjs.org) and React and exported as s
 | [`/publications`](https://linkandreas.de/publications) | Research papers and theses |
 | [`/about`](https://linkandreas.de/about) | About Andreas Link |
 | [`/imprint`](https://linkandreas.de/imprint) | Legal notice in English and German; `/impressum` redirects here |
+| [`/privacy`](https://linkandreas.de/privacy) | Privacy policy of the website in English and German; `/datenschutz` redirects here |
 | [`/rss.xml`](https://linkandreas.de/rss.xml) | RSS feed of the articles |
 
 `/licenses` redirects to [licenses.linkandreas.de](https://licenses.linkandreas.de), the website of the Mac app Licenses.

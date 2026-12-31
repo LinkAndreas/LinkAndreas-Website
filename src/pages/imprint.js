@@ -1,9 +1,10 @@
 import React from "react";
 import Head from "next/head";
 import { pageSeo } from "../util/seo.js";
-import styles from "../styles/Imprint.module.css";
+import EmailLink from "../components/EmailLink.js";
+import styles from "../styles/LegalPage.module.css";
 
-const email = <a href="mailto:feedback@linkandreas.de">feedback@linkandreas.de</a>;
+const email = <EmailLink address="feedback@linkandreas.de" />;
 
 /** The legal notice that German law requires (Impressum), in English and German. */
 export default function Imprint() {
@@ -19,7 +20,7 @@ export default function Imprint() {
           })
         }
       </Head>
-      <div className={styles.imprint}>
+      <div className={styles.legalPage}>
         <h1>Legal Notice</h1>
 
         <h2>Information pursuant to § 5 DDG (German Digital Services Act)</h2>
