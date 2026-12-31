@@ -1,9 +1,15 @@
 import React from "react";
 import Head from "next/head";
-import { authorJsonLd, AUTHOR, jsonLd, pageSeo } from "../util/seo.js";
+import { authorJsonLd, AUTHOR, jsonLd, pageSeo, previewImage } from "../util/seo.js";
+import renderLinkPreview from "../util/LinkPreview.js";
 import { publicationCategories } from "../data/PublicationData.js";
 import PublicationItem from "../components/PublicationItem.js";
 import styles from "../styles/ListPage.module.css";
+
+export async function getStaticProps() {
+  await renderLinkPreview("publications", "Publications", "Controlling smartphones by touch and pressure");
+  return { props: {} };
+}
 
 export default function Publications() {
   return (
@@ -15,6 +21,7 @@ export default function Publications() {
             title: "Publications – Andreas Link",
             description: "Publications by Andreas Link on human-computer interaction: force input and back-to-front pinching on mobile devices, published at CHI and MobileHCI.",
             path: "/publications",
+            images: [previewImage("publications", "Andreas Link: Publications")],
           })
         }
         {

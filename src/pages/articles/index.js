@@ -1,9 +1,15 @@
 import React from "react";
 import Head from "next/head";
-import { pageSeo } from "../../util/seo.js";
+import { pageSeo, previewImage } from "../../util/seo.js";
+import renderLinkPreview from "../../util/LinkPreview.js";
 import { articles } from "../../data/ArticleData.js";
 import ArticleItem from "../../components/ArticleItem.js";
 import styles from "../../styles/Articles.module.css";
+
+export async function getStaticProps() {
+  await renderLinkPreview("articles", "Articles", "iOS, Swift and automation");
+  return { props: {} };
+}
 
 export default function Articles() {
   return (
@@ -15,6 +21,7 @@ export default function Articles() {
               title: "Articles on iOS and Swift Development – Andreas Link",
               description: "Articles by Andreas Link on iOS and macOS development: SwiftUI, modular app architecture, networking, and automating tests and releases with GitHub Actions.",
               path: "/articles",
+              images: [previewImage("articles", "Andreas Link: Articles")],
             })
           }
       </Head>

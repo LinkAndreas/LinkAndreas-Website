@@ -1,7 +1,8 @@
 import React from "react";
 import Head from "next/head";
 import Link from "next/link";
-import { authorJsonLd, jsonLd, pageSeo } from "../util/seo.js";
+import { authorJsonLd, jsonLd, pageSeo, previewImage } from "../util/seo.js";
+import renderLinkPreview from "../util/LinkPreview.js";
 import Avatar from "../components/Avatar.js";
 import ProfileLinks from "../components/ProfileLinks.js";
 import styles from "../styles/About.module.css";
@@ -19,6 +20,11 @@ const degrees = [
   },
 ];
 
+export async function getStaticProps() {
+  await renderLinkPreview("about", "Andreas Link", "Senior Software Engineer at adesso SE");
+  return { props: {} };
+}
+
 export default function About() {
   return (
     <>
@@ -29,6 +35,7 @@ export default function About() {
             title: "About – Andreas Link",
             description: "Andreas Link is a Senior Software Engineer at adesso SE in Germany, with a Master of Science from RWTH Aachen University.",
             path: "/about",
+            images: [previewImage("about", "Andreas Link")],
           })
         }
         {
