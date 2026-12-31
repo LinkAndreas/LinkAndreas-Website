@@ -5,7 +5,6 @@ import { Container, Navbar, Nav } from "react-bootstrap";
 
 const navItems = [
   { label: "Articles", href: "/articles" },
-  { label: "Licenses", href: "https://licenses.linkandreas.de", external: true },
   { label: "Publications", href: "/publications" },
   { label: "About", href: "/about" },
 ];
@@ -27,8 +26,8 @@ export default function NavBar() {
         <Navbar.Toggle aria-controls="responsive-navbar-nav" />
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav className="ml-auto">
-            {navItems.map(({ label, href, external }) => (
-              <Nav.Link key={href} as={external ? "a" : Link} href={href} active={isActive(href)}>
+            {navItems.map(({ label, href }) => (
+              <Nav.Link key={href} as={Link} href={href} active={isActive(href)}>
                 {label}
               </Nav.Link>
             ))}
