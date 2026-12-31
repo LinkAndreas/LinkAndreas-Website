@@ -1,8 +1,8 @@
 # linkandreas.de
 
-[![Version](https://img.shields.io/badge/version-3.3.0-blue)](https://github.com/LinkAndreas/linkandreas.github.io/releases)
+[![Version](https://img.shields.io/badge/version-3.3.0-blue)](https://github.com/LinkAndreas/LinkAndreas-Website/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Deploy to Hostinger VPS](https://github.com/LinkAndreas/linkandreas.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/LinkAndreas/linkandreas.github.io/actions/workflows/deploy.yml)
+[![Deploy to Hostinger VPS](https://github.com/LinkAndreas/LinkAndreas-Website/actions/workflows/deploy.yml/badge.svg)](https://github.com/LinkAndreas/LinkAndreas-Website/actions/workflows/deploy.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 
@@ -23,8 +23,8 @@ Source code of [linkandreas.de](https://linkandreas.de), the personal website of
 Requires Node.js 22.12 or newer and npm.
 
 ```sh
-git clone https://github.com/LinkAndreas/linkandreas.github.io.git
-cd linkandreas.github.io
+git clone https://github.com/LinkAndreas/LinkAndreas-Website.git
+cd LinkAndreas-Website
 npm run bootstrap   # install dependencies, including Chrome for Puppeteer
 npm run dev         # development server at http://localhost:3000
 npm run build       # static export to out/
