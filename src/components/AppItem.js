@@ -1,8 +1,15 @@
 import React from "react";
 import Image from "next/image";
+import LinkButtons from "./LinkButtons.js";
 import styles from "../styles/AppItem.module.css";
 
 export default function AppItem({ name, website, appStore, webApp, icon, platforms, description }) {
+  const links = [
+    appStore && { label: "App Store", href: appStore, ariaLabel: `App Store page of ${name}`, primary: true },
+    webApp && { label: "Open", href: webApp, ariaLabel: `Open ${name}`, primary: true },
+    website && { label: "Website", href: website, ariaLabel: `Website of ${name}` },
+  ].filter(Boolean);
+
   return (
     <li className={styles.appItem}>
       <Image className={styles.icon} src={icon} alt="" width={64} height={64} />
@@ -12,9 +19,7 @@ export default function AppItem({ name, website, appStore, webApp, icon, platfor
         {platforms && <p className={styles.platforms}>{platforms}</p>}
       </div>
       <div className={styles.links}>
-        {appStore && <a className={styles.primary} href={appStore} aria-label={`App Store page of ${name}`}>App Store</a>}
-        {webApp && <a className={styles.primary} href={webApp} aria-label={`Open ${name}`}>Open</a>}
-        {website && <a href={website} aria-label={`Website of ${name}`}>Website</a>}
+        <LinkButtons links={links} />
       </div>
     </li>
   );

@@ -50,35 +50,6 @@
 
 .links {
   position: relative;
-  display: flex;
-  gap: 10px;
-}
-
-.appItem .links a {
-  min-width: 92px;
-  padding: 8px 16px;
-  border-radius: 20px;
-  background-color: #262626;
-  color: #e0e2e4;
-  font-size: 0.875em;
-  font-weight: 600;
-  line-height: 20px;
-  text-align: center;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.appItem .links a:hover {
-  background-color: #3a3a3a;
-}
-
-.appItem .links .primary {
-  background-color: #331c05;
-  color: #ff9a2e;
-}
-
-.appItem .links .primary:hover {
-  background-color: #4d2a08;
 }
 
 .appItem a:focus-visible {
@@ -101,11 +72,5 @@
   .links {
     grid-column: 2;
     padding-top: 12px;
-  }
-
-  /* 44px high, easy to tap. */
-  .appItem .links a {
-    padding: 12px 16px;
-    border-radius: 22px;
   }
 }

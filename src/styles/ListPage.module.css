@@ -1,29 +1,29 @@
-.appsContainer {
+.listPage {
   width: 100%;
   max-width: 800px;
 }
 
-.appsContainer h1 {
+.listPage h1 {
   padding-bottom: 6px;
 }
 
-.appsContainer header p {
+.listPage header p {
   font-size: 1em;
   line-height: 1.6;
   text-wrap: pretty;
   color: #b3b3b3;
 }
 
-.appsContainer section {
+.listPage section {
   margin-top: 44px;
 }
 
-.appsContainer h2 {
+.listPage h2 {
   margin-bottom: 14px;
   font-size: 1.25em;
 }
 
-.appList {
+.list {
   margin: 0;
   padding: 0;
   list-style: none;

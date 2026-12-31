@@ -3,7 +3,7 @@ import Head from "next/head";
 import { pageSeo } from "../util/seo.js";
 import { appCategories } from "../data/AppData.js";
 import AppItem from "../components/AppItem.js";
-import styles from "../styles/Apps.module.css";
+import styles from "../styles/ListPage.module.css";
 
 export default function Apps() {
   return (
@@ -18,7 +18,7 @@ export default function Apps() {
           })
         }
       </Head>
-      <div className={styles.appsContainer}>
+      <div className={styles.listPage}>
         <header>
           <h1>Apps</h1>
           <p>Made for iPhone, iPad, Mac, Apple Watch and the web. All apps in the App Store are free.</p>
@@ -26,7 +26,7 @@ export default function Apps() {
         {appCategories.map(({ title, apps }) => (
           <section key={title}>
             <h2>{title}</h2>
-            <ul className={styles.appList}>
+            <ul className={styles.list}>
               {apps.map((app) => <AppItem key={app.name} {...app} />)}
             </ul>
           </section>
