@@ -35,6 +35,11 @@ export function pageSeo({ title, description, path, images = [], article }) {
   });
 }
 
+/** The link preview image that renderLinkPreview (LinkPreview.js) writes under this name. */
+export function previewImage(name, alt) {
+  return { url: `${SITE_URL}/images/previews/${name}.jpg`, width: 1200, height: 630, alt, type: "image/jpeg" };
+}
+
 /** A schema.org object as a script tag; render it inside <Head>. */
 export function jsonLd(data) {
   const json = JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c");

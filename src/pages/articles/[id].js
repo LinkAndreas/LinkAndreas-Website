@@ -1,12 +1,8 @@
 import React from 'react';
-import fs from "fs";
-import path from 'path';
-import puppeteer from 'puppeteer';
-import { promisify } from 'util';
 import Head from "next/head";
-import { authorJsonLd, jsonLd, pageSeo, SITE_URL } from "../../util/seo.js";
+import { authorJsonLd, jsonLd, pageSeo, previewImage, SITE_URL } from "../../util/seo.js";
 import { articles } from "../../data/ArticleData.js";
-import generateLinkPreviewHTML from '../../util/LinkPreview.js';
+import renderLinkPreview from "../../util/LinkPreview.js";
 import ReactMarkdown from "react-markdown";
 import CodeRenderer from "../../components/CodeRenderer.js";
 import ImageRenderer from "../../components/ImageRenderer.js";
@@ -34,28 +30,15 @@ export async function getStaticPaths() {
   }
 }
 
-const writeFile = promisify(fs.writeFile);
-
 export async function getStaticProps({ params }) {
   const id = params.id
   const index = articles.findIndex(article => article.id === id);
   const article = articles[index];
-  const html = generateLinkPreviewHTML(article.title);
-  const browser = await puppeteer.launch({ headless: "new", args: ['--no-sandbox', '--disable-setuid-sandbox'] });
 
-  try {
-    const page = await browser.newPage();
-    await page.setContent(html);
-    await page.setViewport({ width: 1200, height: 630 });
-    const image = await page.screenshot({ type: 'jpeg' });
-    const imagePath = path.join(process.cwd(), 'public', 'images', 'previews', `${id}.jpeg`);
-    await writeFile(imagePath, image);
+  await renderLinkPreview(id, article.title);
 
-    // The list is sorted newest first.
-    return { props: { article, newer: teaser(articles[index - 1]), older: teaser(articles[index + 1]) } };
-  } finally {
-    await browser.close();
-  }
+  // The list is sorted newest first.
+  return { props: { article, newer: teaser(articles[index - 1]), older: teaser(articles[index + 1]) } };
 }
 
 function teaser(article) {
@@ -64,7 +47,7 @@ function teaser(article) {
 
 export default function Article({ article, newer, older }) {
   // Article IDs are their publication dates (YYYY-MM-DD).
-  const previewImage = `${SITE_URL}/images/previews/${article.id}.jpeg`;
+  const preview = previewImage(article.id, article.title);
 
   return (
     <>
@@ -75,7 +58,7 @@ export default function Article({ article, newer, older }) {
               title: article.title,
               description: article.metaDescription,
               path: `/articles/${article.id}`,
-              images: [{ url: previewImage, width: 1200, height: 630, alt: article.title }],
+              images: [preview],
               article: { publishedTime: article.id, authors: [`${SITE_URL}/about`] },
             })
           }
@@ -84,7 +67,7 @@ export default function Article({ article, newer, older }) {
               "@type": "BlogPosting",
               headline: article.title,
               description: article.metaDescription,
-              image: previewImage,
+              image: preview.url,
               datePublished: article.id,
               author: authorJsonLd,
               mainEntityOfPage: `${SITE_URL}/articles/${article.id}`,

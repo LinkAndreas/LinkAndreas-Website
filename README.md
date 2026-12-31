@@ -7,7 +7,7 @@ Source code of **[linkandreas.de](https://linkandreas.de)**, the personal websit
 
 [![The apps page of linkandreas.de](.github/readme/apps.png)](https://linkandreas.de/apps)
 
-The site is built with [Next.js](https://nextjs.org) and React and exported as static files. Articles are written in Markdown. The RSS feed, the sitemap and the articles' link preview images are generated during the build.
+The site is built with [Next.js](https://nextjs.org) and React and exported as static files. Articles are written in Markdown. The RSS feed, the sitemap and the link preview images are generated during the build.
 
 ## Pages
 
@@ -34,7 +34,7 @@ npm run build       # static export to out/
 npm run clean       # remove build output and node_modules
 ```
 
-The build uses Puppeteer to render a link preview image for each article, so it needs a working Chrome. To use one that is already installed, set `PUPPETEER_EXECUTABLE_PATH`.
+The build uses Puppeteer to render the link preview images, so it needs a working Chrome. To use one that is already installed, set `PUPPETEER_EXECUTABLE_PATH`.
 
 ## Where things live
 
@@ -54,8 +54,8 @@ The build uses Puppeteer to render a link preview image for each article, so it 
 ## Adding an article
 
 1. Write the text in `src/data/articles/<DD_MM_YYYY>.md` and put its images in `public/images/`.
-2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`. Its `metaDescription` (up to about 155 characters) is the text shown in search results.
-3. Run `npm run build`. It generates the preview image in `public/images/previews/` and updates `public/rss.xml` and `public/sitemap.xml`; commit all three.
+2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`. In a `title` such as "Topic: Details", the details become the subtitle of the link preview image. Its `metaDescription` (up to about 155 characters) is the text shown in search results.
+3. Run `npm run build`. It generates the link preview image in `public/images/previews/` and updates `public/rss.xml` and `public/sitemap.xml`; commit all three.
 
 ## Adding an app
 
