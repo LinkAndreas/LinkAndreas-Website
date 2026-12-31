@@ -1,8 +1,8 @@
 {
-  "name": "linkandreas.github.io",
+  "name": "linkandreas-website",
   "version": "3.3.0",
   "description": "Andreas Link's Portfolio",
-  "homepage": "http://linkandreas.github.io",
+  "homepage": "https://linkandreas.de",
   "scripts": {
     "bootstrap": "npm install --include=dev",
     "clean": "rm -rf .cache/ out/ dist/ node_modules/",
@@ -12,13 +12,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LinkAndreas/linkandreas.github.io.git"
+    "url": "git+https://github.com/LinkAndreas/LinkAndreas-Website.git"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/LinkAndreas/linkandreas.github.io/issues"
+    "url": "https://github.com/LinkAndreas/LinkAndreas-Website/issues"
   },
   "devDependencies": {
     "@babel/core": "^7.29.0",
