@@ -19,7 +19,10 @@ export default function Apps() {
         }
       </Head>
       <div className={styles.appsContainer}>
-        <h1 className="visually-hidden">Apps</h1>
+        <header>
+          <h1>Apps</h1>
+          <p>Made for iPhone, iPad, Mac, Apple Watch and the web. All apps in the App Store are free.</p>
+        </header>
         {appCategories.map(({ title, apps }) => (
           <section key={title}>
             <h2>{title}</h2>
