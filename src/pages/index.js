@@ -50,7 +50,7 @@ function generateRssFeed() {
 }
 
 function generateSitemap() {
-  const pages = ['/articles', '/apps', '/publications', '/about'].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`);
+  const pages = ['/articles', '/apps', '/publications', '/about', '/imprint'].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`);
   const posts = articles.map(({ id }) => `  <url><loc>${SITE_URL}/articles/${id}</loc><lastmod>${id}</lastmod></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -1,6 +1,6 @@
 import React from "react";
+import Link from "next/link";
 import NavLink from "./NavLink.js";
-import PrivacyPolicy from "../components/PrivacyPolicy";
 import styles from "../styles/Footer.module.css";
 
 export default function Footer() {
@@ -14,9 +14,10 @@ export default function Footer() {
         in Karlsruhe
       </p>
 
-      <div>
-        <PrivacyPolicy />
-      </div>
+      <p className={styles.legal}>
+        <Link href="/imprint">Legal Notice</Link>
+        <a href="https://www.iubenda.com/privacy-policy/86928215">Privacy Policy</a>
+      </p>
     </footer>
   );
 }

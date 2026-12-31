@@ -8,10 +8,18 @@ import styles from "../../styles/Articles.module.css";
 
 export async function getStaticProps() {
   await renderLinkPreview("articles", "Articles", "iOS, Swift and automation");
-  return { props: {} };
+
+  // Only what the list shows, so that the page doesn't load the text of every article.
+  const items = articles.map(({ id, date, title, description }) => ({
+    id,
+    date: formatDate(new Date(date)),
+    title,
+    paragraphs: description.split("\n\n"),
+  }));
+  return { props: { items } };
 }
 
-export default function Articles() {
+export default function Articles({ items }) {
   return (
     <>
       <Head>
@@ -28,21 +36,17 @@ export default function Articles() {
       <div className={styles.articlesContainer}>
         <h1 className="visually-hidden">Articles</h1>
         <div>
-          {articles.map((article, index) => (
+          {items.map(({ id, date, title, paragraphs }) => (
             <ArticleItem
-              key={index}
-              id={article.id}
-              date={formatDate(new Date(Date.parse(article.date)))}
-              title={article.title}
+              key={id}
+              id={id}
+              date={date}
+              title={title}
               body={
                 <div>
-                  {
-                    article.description
-                      .split("\n\n")
-                      .map((line, index) => (
-                        <p key={index}>{line}</p>
-                      ))
-                  }
+                  {paragraphs.map((line, index) => (
+                    <p key={index}>{line}</p>
+                  ))}
                 </div>
               }
             />
@@ -54,6 +58,6 @@ export default function Articles() {
 }
 
 function formatDate(date) {
-  const options = { year: "numeric", month: "long", day: "numeric" };
+  const options = { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" };
   return date.toLocaleDateString('en-US', options);
 }
