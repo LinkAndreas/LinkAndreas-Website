@@ -87,6 +87,14 @@
   border-radius: 12px;
 }
 
+/* Transparent pictures with white text stay on a dark ground. */
+@media (prefers-color-scheme: light) {
+  .body img[data-dark] {
+    padding: 24px;
+    background: #151517;
+  }
+}
+
 .body > :first-child,
 .body > :first-child > img:first-child {
   margin-top: 0;

@@ -79,6 +79,24 @@
   transform: translate(-50%, -50%);
 }
 
+@media (prefers-color-scheme: light) {
+  .breathia {
+    --glow: #e6cdee;
+  }
+
+  .timity {
+    --glow: #bfe1e9;
+  }
+
+  .licenses {
+    --glow: #f5d9bd;
+  }
+
+  .lidarzen {
+    --glow: #b9caec;
+  }
+}
+
 /* Separates the picture from the text, also where it is cropped. */
 .caption {
   display: flex;
@@ -97,6 +115,7 @@
 .title img {
   width: 48px;
   height: 48px;
+  filter: var(--icon-edge);
 }
 
 .title h3 {

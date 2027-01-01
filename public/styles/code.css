@@ -1,3 +1,32 @@
+/* The colors of highlighted code, for dark and light mode. */
+:root {
+  --code: #e0e2e4;
+  --code-selection: #373b41;
+  --code-title: #f0c674;
+  --code-comment: #8e969e;
+  --code-number: #cc6666;
+  --code-string: #b5bd68;
+  --code-attribute: #b294bb;
+  --code-keyword: #81a2be;
+  --code-variable: #8abeb7;
+  --code-type: #de935f;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --code: #2a2a2e;
+    --code-selection: #cfe0f5;
+    --code-title: #855600;
+    --code-comment: #666b72;
+    --code-number: #b02a2a;
+    --code-string: #4a6700;
+    --code-attribute: #7d3f98;
+    --code-keyword: #1c5c9b;
+    --code-variable: #17665f;
+    --code-type: #a04409;
+  }
+}
+
 pre {
   margin: 28px 0;
   border: 1px solid var(--line);
@@ -12,13 +41,13 @@ pre {
   width: max-content;
   min-width: 100%;
   padding: 20px 24px;
-  color: #e0e2e4;
+  color: var(--code);
 }
 
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.875em;
-  color: #e0e2e4;
+  color: var(--code);
 }
 
 pre code {
@@ -36,23 +65,23 @@ pre > code {
 
 .hljs::selection,
 .hljs span::selection {
-  background: #373b41;
+  background: var(--code-selection);
 }
 
 .hljs::-moz-selection,
 .hljs span::-moz-selection {
-  background: #373b41;
+  background: var(--code-selection);
 }
 
 .hljs-title,
 .hljs-name {
-  color: #f0c674;
+  color: var(--code-title);
 }
 
 .hljs-comment,
 .hljs-meta,
 .hljs-meta .hljs-keyword {
-  color: #8e969e;
+  color: var(--code-comment);
 }
 
 .hljs-number,
@@ -60,7 +89,7 @@ pre > code {
 .hljs-literal,
 .hljs-deletion,
 .hljs-link {
-  color: #cc6666
+  color: var(--code-number);
 }
 
 .hljs-string,
@@ -69,27 +98,27 @@ pre > code {
 .hljs-regexp,
 .hljs-selector-attr,
 .hljs-selector-pseudo {
-  color: #b5bd68;
+  color: var(--code-string);
 }
 
 .hljs-attribute,
 .hljs-code,
 .hljs-selector-id {
-  color: #b294bb;
+  color: var(--code-attribute);
 }
 
 .hljs-keyword,
 .hljs-selector-tag,
 .hljs-bullet,
 .hljs-tag {
-  color: #81a2be;
+  color: var(--code-keyword);
 }
 
 .hljs-subst,
 .hljs-variable,
 .hljs-template-tag,
 .hljs-template-variable {
-  color: #8abeb7;
+  color: var(--code-variable);
 }
 
 .hljs-type,
@@ -97,7 +126,7 @@ pre > code {
 .hljs-quote,
 .hljs-section,
 .hljs-selector-class {
-  color: #de935f;
+  color: var(--code-type);
 }
 
 .hljs-emphasis {
