@@ -6,7 +6,7 @@ import styles from "../styles/LegalPage.module.css";
 
 const email = <EmailLink address="feedback@linkandreas.de" />;
 
-/** The legal notice that German law requires (Impressum), in English and German. */
+/** The legal notice that German law requires (Impressum). In English only. */
 export default function Imprint() {
   return (
     <>
@@ -37,25 +37,6 @@ export default function Imprint() {
           I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer
           arbitration board.
         </p>
-
-        <section lang="de">
-          <h1>Impressum</h1>
-
-          <h2>Angaben gemäß § 5 DDG</h2>
-          <Address />
-
-          <h2>Kontakt</h2>
-          <p>E-Mail: {email}</p>
-
-          <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-          <p>Andreas Link, Anschrift wie oben</p>
-
-          <h2>Verbraucherstreitbeilegung</h2>
-          <p>
-            Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
-            Verbraucherschlichtungsstelle teilzunehmen.
-          </p>
-        </section>
       </div>
     </>
   );
@@ -70,7 +51,7 @@ function Address() {
       <br />
       76473 Iffezheim
       <br />
-      Deutschland
+      Germany
     </address>
   );
 }

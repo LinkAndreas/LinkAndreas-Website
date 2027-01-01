@@ -4,7 +4,7 @@ import { pageSeo } from "../util/seo.js";
 import EmailLink from "../components/EmailLink.js";
 import styles from "../styles/LegalPage.module.css";
 
-/** The privacy policy of this website, in English and German. The apps have their own. */
+/** The privacy policy of this website, in English only. The apps have their own. */
 export default function Privacy() {
   return (
     <>
@@ -13,7 +13,7 @@ export default function Privacy() {
         {
           pageSeo({
             title: "Privacy Policy – Andreas Link",
-            description: "Privacy policy (Datenschutzerklärung) of linkandreas.de: no cookies, no analytics, no tracking.",
+            description: "Privacy policy of linkandreas.de: no cookies, no analytics, no tracking.",
             path: "/privacy",
           })
         }
@@ -21,7 +21,7 @@ export default function Privacy() {
       <div className={styles.legalPage}>
         <h1>Privacy Policy</h1>
         <p>
-          Effective date: December 31, 2026 · <a href="#deutsch" hrefLang="de" lang="de">Deutsche Fassung</a>
+          Effective date: December 31, 2026
         </p>
 
         <h2>This website</h2>
@@ -89,90 +89,9 @@ export default function Privacy() {
           <br />
           76473 Iffezheim
           <br />
-          Deutschland
+          Germany
         </address>
         <p>Email: <EmailLink address="privacy@linkandreas.de" /></p>
-
-        <section id="deutsch" lang="de">
-          <h1>Datenschutzerklärung</h1>
-          <p>Stand: 31. Dezember 2026</p>
-
-          <h2>Diese Website</h2>
-          <p>
-            linkandreas.de setzt keine Cookies und verwendet keine Analyse- oder Tracking-Werkzeuge und keine Schriften
-            von Drittanbietern. Diese Erklärung gilt nur für diese Website, nicht für meine Apps und deren
-            Websites.
-          </p>
-
-          <h2>Daten beim Besuch der Website</h2>
-          <p>
-            Beim Aufruf einer Seite übermittelt dein Browser zwangsläufig technische Informationen, etwa deine
-            IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite oder Datei, die zuvor besuchte Seite sowie
-            Browsertyp und -version. Diese Informationen werden ausschließlich verarbeitet, um die Website auszuliefern
-            und ihre Sicherheit und Stabilität zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse
-            ist eine sichere, funktionierende Website). Mein Webserver schreibt keine Zugriffsprotokolle.
-          </p>
-
-          <h2>Hosting und Auslieferung</h2>
-          <p>
-            Die Website läuft auf einem virtuellen Server in Frankfurt am Main, den ich bei Hostinger miete (Hostinger
-            International Ltd., 61 Lordou Vironos Street, 6023 Larnaka, Zypern).
-          </p>
-          <p>
-            Ausgeliefert wird sie über das Netzwerk von Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco,
-            CA 94107, USA). Jeder Abruf läuft über Cloudflare, das die verschlüsselte HTTPS-Verbindung bereitstellt, die
-            Anfrage über einen gesicherten Tunnel an meinen Server weiterleitet und ihn vor Angriffen und Überlastung
-            schützt. Cloudflare kann deinen Browser zudem bitten, fehlgeschlagene Verbindungen an Cloudflare zu melden
-            (Network Error Logging).
-          </p>
-
-          <h2>Übermittlung in Drittländer</h2>
-          <p>
-            Cloudflare, Inc. hat seinen Sitz in den USA und betreibt ein weltweites Netzwerk, sodass Verbindungsdaten in
-            den USA oder in anderen Ländern außerhalb des Europäischen Wirtschaftsraums verarbeitet werden können.
-            Cloudflare ist nach dem EU-US-Datenschutzrahmen (EU–U.S. Data Privacy Framework) zertifiziert, für den die
-            Europäische Kommission einen Angemessenheitsbeschluss erlassen hat (Art. 45 DSGVO).
-          </p>
-
-          <h2>Kontakt per E-Mail</h2>
-          <p>
-            Wenn du mir eine E-Mail sendest, verarbeite ich deine E-Mail-Adresse, deine Nachricht und alle darin
-            enthaltenen Angaben ausschließlich zur Beantwortung deiner Anfrage (Art. 6 Abs. 1 lit. b und f DSGVO) und
-            lösche sie, sobald sie nicht mehr erforderlich sind.
-          </p>
-
-          <h2>Links zu anderen Websites</h2>
-          <p>
-            Einige Seiten verlinken auf andere Websites, etwa den App Store, GitHub oder LinkedIn. Diese erhalten erst
-            dann Daten, wenn du den Link öffnest; dort gelten deren eigene Datenschutzerklärungen.
-          </p>
-
-          <h2>Deine Rechte</h2>
-          <p>
-            Grundsätzlich hast du nach der DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der
-            Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–22 DSGVO). Um diese Rechte auszuüben, wende dich
-            einfach an mich. Außerdem hast du das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, wenn
-            du der Ansicht bist, dass eine Verarbeitung personenbezogener Daten gegen die DSGVO verstößt (Art. 77 DSGVO).
-          </p>
-
-          <h2>Änderungen dieser Datenschutzerklärung</h2>
-          <p>
-            Diese Datenschutzerklärung kann zukünftig aktualisiert werden. Änderungen werden auf dieser Seite
-            veröffentlicht.
-          </p>
-
-          <h2>Verantwortlicher und Kontakt</h2>
-          <address>
-            Andreas Link
-            <br />
-            Schwarzwaldstr. 22
-            <br />
-            76473 Iffezheim
-            <br />
-            Deutschland
-          </address>
-          <p>E-Mail: <EmailLink address="privacy@linkandreas.de" /></p>
-        </section>
       </div>
     </>
   );
