@@ -13,7 +13,8 @@ The site is built with [Next.js](https://nextjs.org) and React and exported as s
 
 | Path | Page |
 |---|---|
-| [`/articles`](https://linkandreas.de/articles) | Technical articles (the start page forwards here) |
+| [`/`](https://linkandreas.de) | Start page with selected apps and the latest articles |
+| [`/articles`](https://linkandreas.de/articles) | Technical articles |
 | [`/apps`](https://linkandreas.de/apps) | Apps, with links to the App Store and their websites |
 | [`/publications`](https://linkandreas.de/publications) | Research papers and theses |
 | [`/about`](https://linkandreas.de/about) | About Andreas Link |
@@ -45,6 +46,7 @@ The build uses Puppeteer to render the link preview images, so it needs a workin
 | `src/pages/` | Pages, one file per route |
 | `src/components/` | Shared components, such as menu, footer and list items |
 | `src/data/AppData.js` | App list: name, links, icon, platforms and description |
+| `src/data/FeaturedApps.js` | Apps with a large picture on the start page |
 | `src/data/ArticleData.js` | Article list: ID, date, title and description |
 | `src/data/PublicationData.js` | Publication list: papers and theses with their links |
 | `src/data/articles/` | Article text in Markdown |

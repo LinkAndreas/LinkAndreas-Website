@@ -27,9 +27,6 @@
 	@pages path_regexp (^[^.]*$|\.html$)
 	header @pages Cache-Control "no-cache"
 
-	# The start page is the article list.
-	redir / /articles permanent
-
 	# The Mac app Licenses has its own website.
 	@licenses path /licenses /licenses/ /licenses.html
 	redir @licenses https://licenses.linkandreas.de/ permanent

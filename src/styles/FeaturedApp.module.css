@@ -1,0 +1,171 @@
+.featuredApp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* The stage crops the pictures; every app has its own color. */
+.stage {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.stage img {
+  position: absolute;
+  height: auto;
+}
+
+.breathia {
+  height: 440px;
+  background-color: #2b1a33;
+}
+
+.breathia img:first-child {
+  top: 56px;
+  left: 48px;
+  width: 620px;
+}
+
+.breathia img:last-child {
+  top: 72px;
+  right: 48px;
+  width: 210px;
+}
+
+.timity {
+  background-color: #0b3b47;
+}
+
+.timity img {
+  top: 40px;
+  left: 50%;
+  width: 250px;
+  border-radius: 34px;
+  transform: translateX(-50%);
+}
+
+.licenses {
+  background-color: #4a2708;
+}
+
+.licenses img {
+  top: 56px;
+  left: 40px;
+  width: 620px;
+  max-width: none;
+}
+
+.lidarzen {
+  height: 440px;
+  background-color: #17233d;
+}
+
+.lidarzen img {
+  top: 50%;
+  left: 50%;
+  width: 640px;
+  transform: translate(-50%, -50%);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 18px;
+}
+
+.caption h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.caption h3 a {
+  color: white;
+  text-decoration: none;
+}
+
+/* The whole entry opens the website, the button lies above it. */
+.caption h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.caption h3 a:focus-visible {
+  outline: none;
+}
+
+.caption h3 a:focus-visible::after {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .featuredApp:hover h3 a {
+    color: #f77f00;
+  }
+}
+
+.caption .description {
+  padding-top: 4px;
+  font-size: 0.9375em;
+  line-height: 1.5;
+  color: #b3b3b3;
+  text-wrap: pretty;
+}
+
+.caption .platforms {
+  padding-top: 4px;
+  font-size: 0.8125em;
+  color: #8c8c8c;
+}
+
+.links {
+  position: relative;
+  flex-shrink: 0;
+}
+
+@media only screen and (max-width: 700px) {
+  .stage {
+    height: 300px;
+  }
+
+  .breathia {
+    height: 340px;
+  }
+
+  .breathia img:first-child {
+    top: 40px;
+    left: 20px;
+    width: 440px;
+    max-width: none;
+  }
+
+  .breathia img:last-child {
+    top: 76px;
+    right: 20px;
+    width: 150px;
+  }
+
+  .timity img {
+    width: 220px;
+  }
+
+  .licenses img {
+    top: 40px;
+    left: 24px;
+    width: 520px;
+  }
+
+  .lidarzen img {
+    width: 92%;
+  }
+}
