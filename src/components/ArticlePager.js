@@ -10,7 +10,6 @@ export default function ArticlePager({ newer, older }) {
         {older && <PagerItem label="Older article" {...older} />}
         {newer && <PagerItem label="Newer article" {...newer} />}
       </ul>
-      <Link href="/articles">All articles</Link>
     </nav>
   );
 }

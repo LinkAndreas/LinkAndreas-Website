@@ -44,21 +44,21 @@ The build uses Puppeteer to render the link preview images, so it needs a workin
 | Path | What |
 |---|---|
 | `src/pages/` | Pages, one file per route |
-| `src/components/` | Shared components, such as menu, footer and list items |
+| `src/components/` | Shared components, such as menu, footer, list items and `Section`, which puts the title of a part left of its content |
 | `src/data/AppData.js` | App list: name, links, icon, platforms and description |
 | `src/data/FeaturedApps.js` | Apps with a large picture on the start page; the others follow as small entries |
 | `src/data/ArticleData.js` | Article list: ID, date, title and description |
 | `src/data/PublicationData.js` | Publication list: papers and theses with their links |
 | `src/data/articles/` | Article text in Markdown |
 | `src/util/` | Article Markdown to HTML, search engine metadata and the template of the link preview images |
-| `src/styles/` · `public/styles/` | CSS Modules · global styles |
+| `src/styles/` · `public/styles/` | CSS Modules · global styles; the colors, widths and gaps of the whole site are at the top of `styles.css` |
 | `public/images/` | Images |
 | `docker/Caddyfile` | Web server: headers, caching, redirects and 404 page |
 
 ## Adding an article
 
 1. Write the text in `src/data/articles/<DD_MM_YYYY>.md` and put its images in `public/images/`, as WebP up to 1600 pixels wide. Code blocks are highlighted during the build.
-2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`. In a `title` such as "Topic: Details", the details become the subtitle of the link preview image. Its `metaDescription` (up to about 155 characters) is the text shown in search results.
+2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`. In a `title` such as "Topic: Details", the details become the subtitle of the link preview image. Its `metaDescription` (up to about 155 characters) is the text shown in search results and on the articles page.
 3. Run `npm run build`. It generates the link preview image in `public/images/previews/` and updates `public/rss.xml` and `public/sitemap.xml`; commit all three.
 
 ## Adding an app

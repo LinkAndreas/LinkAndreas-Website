@@ -20,19 +20,17 @@ export default function NavBar() {
   }
 
   return (
-    <header className={styles.header}>
-      <div className={styles.navBar}>
-        <Link className={styles.name} href="/" aria-current={ariaCurrent("/")}>Andreas Link</Link>
-        <nav aria-label="Main">
-          <ul>
-            {navItems.map(({ label, href }) => (
-              <li key={href}>
-                <Link href={href} aria-current={ariaCurrent(href)}>{label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+    <header className={styles.navBar}>
+      <Link className={styles.name} href="/" aria-current={ariaCurrent("/")}>Andreas Link</Link>
+      <nav aria-label="Main">
+        <ul>
+          {navItems.map(({ label, href }) => (
+            <li key={href}>
+              <Link href={href} aria-current={ariaCurrent(href)}>{label}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

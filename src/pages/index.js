@@ -9,10 +9,12 @@ import { appCategories } from "../data/AppData.js";
 import { featuredApps } from "../data/FeaturedApps.js";
 import { SITE_URL, authorJsonLd, jsonLd, pageSeo, previewImage } from '../util/seo.js';
 import renderLinkPreview from "../util/LinkPreview.js";
-import CompactApp from "../components/CompactApp.js";
+import ArticleItem from "../components/ArticleItem.js";
+import CompactApps from "../components/CompactApps.js";
 import EmailLink from "../components/EmailLink.js";
 import FeaturedApp from "../components/FeaturedApp.js";
 import ProfileLinks from "../components/ProfileLinks.js";
+import Section from "../components/Section.js";
 import styles from "../styles/Home.module.css";
 
 import portrait from "../../public/images/about_avatar.jpg";
@@ -37,72 +39,57 @@ export default function Home({ latestArticles }) {
         }
         {jsonLd({ ...authorJsonLd, jobTitle: "Senior Software Engineer" })}
       </Head>
-      <div className={styles.home}>
-        <div className={styles.intro}>
-          <div>
-            <h1>I build apps for iPhone, iPad and Mac.</h1>
-            <p>
-              I’m Andreas Link, Senior Software Engineer at adesso&nbsp;SE in Karlsruhe. In my own time, I make the apps
-              below and write about what I learn along the way.
-            </p>
-            <ProfileLinks />
-          </div>
-          <Image className={styles.portrait} src={portrait} alt="Andreas Link" priority />
+      <div className={styles.intro}>
+        <div>
+          <h1>I build apps for iPhone, iPad and Mac.</h1>
+          <p>
+            I’m Andreas Link, Senior Software Engineer at adesso&nbsp;SE in Karlsruhe. In my own time, I make the apps
+            below and write about what I learn along the way.
+          </p>
+          <ProfileLinks />
         </div>
-
-        <section>
-          <h2>Apps</h2>
-          <ul className={styles.featured}>
-            {featuredApps.map((featured, index) => (
-              <FeaturedApp
-                key={featured.name}
-                app={apps.find(({ name }) => name === featured.name)}
-                priority={index === 0}
-                {...featured}
-              />
-            ))}
-          </ul>
-          <h3 className={styles.moreTitle}>More apps</h3>
-          <ul className={styles.moreApps}>
-            {moreApps.map((app) => <CompactApp key={app.name} app={app} />)}
-            <li className={styles.allApps}>
-              <Link className={styles.textLink} href="/apps">See all apps</Link>
-            </li>
-          </ul>
-        </section>
-
-        <section>
-          <div className={styles.sectionHeader}>
-            <h2>Latest articles</h2>
-            <Link className={styles.textLink} href="/articles">All articles</Link>
-          </div>
-          <ul className={styles.articles}>
-            {latestArticles.map(({ id, title, date }) => (
-              <li key={id}>
-                <Link href={`/articles/${id}`}>
-                  {title}
-                  <time dateTime={id}>{date}</time>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className={styles.research}>
-          <h2>Research</h2>
-          <p>
-            At RWTH Aachen University, I researched new ways to control smartphones by touch and pressure. One of
-            the <Link href="/publications">papers</Link> received a Best Paper Honorable Mention at CHI 2018.
-          </p>
-        </section>
-
-        <section className={styles.contact}>
-          <h2>Contact</h2>
-          <p>
-            Questions or feedback about an app or an article? Write&nbsp;to <EmailLink address="feedback@linkandreas.de" />.
-          </p>
-        </section>
+        <Image className={styles.portrait} src={portrait} alt="Andreas Link" priority />
       </div>
+
+      <section className={styles.apps}>
+        <div className={styles.appsHeader}>
+          <h2>Apps</h2>
+          <Link href="/apps">All apps</Link>
+        </div>
+        <ul className={styles.featured}>
+          {featuredApps.map((featured, index) => (
+            <FeaturedApp
+              key={featured.name}
+              app={apps.find(({ name }) => name === featured.name)}
+              priority={index === 0}
+              {...featured}
+            />
+          ))}
+        </ul>
+      </section>
+
+      <Section title="More apps" close>
+        <CompactApps apps={moreApps} />
+      </Section>
+
+      <Section title="Latest articles" link={{ label: "All articles", href: "/articles" }}>
+        <ul>
+          {latestArticles.map((article) => <ArticleItem key={article.id} {...article} />)}
+        </ul>
+      </Section>
+
+      <Section title="Research" link={{ label: "Publications", href: "/publications" }} text>
+        <p>
+          At RWTH Aachen University, I researched new ways to control smartphones by touch and pressure. One of
+          the papers received a Best Paper Honorable Mention at CHI 2018.
+        </p>
+      </Section>
+
+      <Section title="Contact" text>
+        <p>
+          Questions or feedback about an app or an article? Write&nbsp;to <EmailLink address="feedback@linkandreas.de" />.
+        </p>
+      </Section>
     </>
   );
 }

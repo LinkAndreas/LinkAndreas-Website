@@ -4,7 +4,8 @@ import { authorJsonLd, AUTHOR, jsonLd, pageSeo, previewImage } from "../util/seo
 import renderLinkPreview from "../util/LinkPreview.js";
 import { publicationCategories } from "../data/PublicationData.js";
 import PublicationItem from "../components/PublicationItem.js";
-import styles from "../styles/ListPage.module.css";
+import PageHeader from "../components/PageHeader.js";
+import Section from "../components/Section.js";
 
 export async function getStaticProps() {
   await renderLinkPreview("publications", "Publications", "Controlling smartphones by touch and pressure");
@@ -30,20 +31,16 @@ export default function Publications() {
           })
         }
       </Head>
-      <div className={styles.listPage}>
-        <header>
-          <h1>Publications</h1>
-          <p>Research on new ways to control smartphones by touch and pressure, from my time at RWTH Aachen University.</p>
-        </header>
-        {publicationCategories.map(({ title, publications }) => (
-          <section key={title}>
-            <h2>{title}</h2>
-            <ul className={styles.list}>
-              {publications.map((publication) => <PublicationItem key={publication.pdf} {...publication} />)}
-            </ul>
-          </section>
-        ))}
-      </div>
+      <PageHeader title="Publications">
+        Research on new ways to control smartphones by touch and pressure, from my time at RWTH Aachen University.
+      </PageHeader>
+      {publicationCategories.map(({ title, publications }) => (
+        <Section key={title} title={title} close>
+          <ul>
+            {publications.map((publication) => <PublicationItem key={publication.pdf} {...publication} />)}
+          </ul>
+        </Section>
+      ))}
     </>
   );
 }

@@ -1,9 +1,10 @@
 import React from 'react';
 import Head from "next/head";
+import Link from "next/link";
 import { authorJsonLd, jsonLd, pageSeo, previewImage, SITE_URL } from "../../util/seo.js";
 import { articles } from "../../data/ArticleData.js";
 import renderLinkPreview from "../../util/LinkPreview.js";
-import articleHtml from "../../util/articleHtml.js";
+import articleHtml, { readingMinutes } from "../../util/articleHtml.js";
 import ArticlePager from "../../components/ArticlePager.js";
 import styles from "../../styles/[id].module.css";
 
@@ -32,7 +33,14 @@ export async function getStaticProps({ params }) {
 
   await renderLinkPreview(id, title);
 
-  const article = { id, title, metaDescription, html: articleHtml(markdown) };
+  const article = {
+    id,
+    title,
+    metaDescription,
+    date: new Date(id).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" }),
+    minutes: readingMinutes(markdown),
+    html: articleHtml(markdown),
+  };
   // The list is sorted newest first.
   return { props: { article, newer: teaser(articles[index - 1]), older: teaser(articles[index + 1]) } };
 }
@@ -70,8 +78,20 @@ export default function Article({ article, newer, older }) {
             })
           }
       </Head>
-      <div className={styles.articleContainer} dangerouslySetInnerHTML={{ __html: article.html }} />
-      <ArticlePager newer={newer} older={older} />
+      <div className={styles.article}>
+        <div className={styles.facts}>
+          <Link href="/articles">All articles</Link>
+          <p><time dateTime={article.id}>{article.date}</time></p>
+          <p>{article.minutes} min read</p>
+        </div>
+        <div>
+          <article>
+            <h1 className={styles.title}>{article.title}</h1>
+            <div className={styles.body} dangerouslySetInnerHTML={{ __html: article.html }} />
+          </article>
+          <ArticlePager newer={newer} older={older} />
+        </div>
+      </div>
     </>
   );
 }
