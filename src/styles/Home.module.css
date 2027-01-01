@@ -16,18 +16,20 @@
   padding-bottom: 20px;
   font-size: 3em;
   line-height: 1.08;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
+  word-spacing: 0.05em;
   color: white;
   text-wrap: balance;
 }
 
 .intro p,
-.research p {
+.research p,
+.contact p {
   max-width: 36em;
   font-size: 1.0625em;
   line-height: 1.6;
   color: #b3b3b3;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .intro p {
@@ -60,7 +62,8 @@
 }
 
 .textLink,
-.research a {
+.research a,
+.contact a {
   color: white;
   text-decoration: underline;
   text-decoration-color: #8c8c8c;
@@ -68,7 +71,8 @@
 }
 
 .textLink:hover,
-.research a:hover {
+.research a:hover,
+.contact a:hover {
   color: #f77f00;
   text-decoration-color: currentColor;
 }
@@ -79,7 +83,8 @@
 }
 
 /* 44px high, easy to tap. */
-.sectionHeader .textLink {
+.textLink {
+  display: inline-block;
   padding: 10px 0;
   font-size: 0.9375em;
   line-height: 24px;
@@ -99,32 +104,28 @@
   gap: 48px 24px;
 }
 
+.moreTitle {
+  margin-top: 56px;
+  padding: 32px 0 24px;
+  border-top: 1px solid #262626;
+  font-size: 1.25em;
+  font-weight: 600;
+  color: white;
+}
+
 .moreApps {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-  margin-top: 56px;
-  padding-top: 32px;
-  border-top: 1px solid #262626;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
 }
 
-.moreApps a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: #e0e2e4;
-  font-size: 0.875em;
-  text-decoration: none;
+.allApps {
+  align-self: center;
+  padding-left: 72px;
 }
 
-.moreApps a:hover {
-  color: #f77f00;
-}
-
-.moreApps img {
-  width: 64px;
-  height: 64px;
+.contact p {
+  text-wrap: pretty;
 }
 
 .articles li {
@@ -182,10 +183,12 @@
     gap: 40px;
   }
 
+  .moreTitle {
+    margin-top: 40px;
+  }
+
   .moreApps {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px 12px;
-    margin-top: 44px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .articles a {

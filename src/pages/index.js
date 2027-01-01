@@ -9,6 +9,8 @@ import { appCategories } from "../data/AppData.js";
 import { featuredApps } from "../data/FeaturedApps.js";
 import { SITE_URL, authorJsonLd, jsonLd, pageSeo, previewImage } from '../util/seo.js';
 import renderLinkPreview from "../util/LinkPreview.js";
+import CompactApp from "../components/CompactApp.js";
+import EmailLink from "../components/EmailLink.js";
 import FeaturedApp from "../components/FeaturedApp.js";
 import ProfileLinks from "../components/ProfileLinks.js";
 import styles from "../styles/Home.module.css";
@@ -40,7 +42,7 @@ export default function Home({ latestArticles }) {
           <div>
             <h1>I build apps for iPhone, iPad and Mac.</h1>
             <p>
-              I’m Andreas Link, Senior Software Engineer at adesso SE in Karlsruhe. In my own time, I make the apps
+              I’m Andreas Link, Senior Software Engineer at adesso&nbsp;SE in Karlsruhe. In my own time, I make the apps
               below and write about what I learn along the way.
             </p>
             <ProfileLinks />
@@ -49,24 +51,23 @@ export default function Home({ latestArticles }) {
         </div>
 
         <section>
-          <div className={styles.sectionHeader}>
-            <h2>Apps</h2>
-            <Link className={styles.textLink} href="/apps">All apps</Link>
-          </div>
+          <h2>Apps</h2>
           <ul className={styles.featured}>
-            {featuredApps.map((featured) => (
-              <FeaturedApp key={featured.name} app={apps.find(({ name }) => name === featured.name)} {...featured} />
+            {featuredApps.map((featured, index) => (
+              <FeaturedApp
+                key={featured.name}
+                app={apps.find(({ name }) => name === featured.name)}
+                priority={index === 0}
+                {...featured}
+              />
             ))}
           </ul>
+          <h3 className={styles.moreTitle}>More apps</h3>
           <ul className={styles.moreApps}>
-            {moreApps.map(({ name, icon, website, webApp }) => (
-              <li key={name}>
-                <a href={website ?? webApp}>
-                  <Image src={icon} alt="" width={64} height={64} />
-                  {name}
-                </a>
-              </li>
-            ))}
+            {moreApps.map((app) => <CompactApp key={app.name} app={app} />)}
+            <li className={styles.allApps}>
+              <Link className={styles.textLink} href="/apps">See all apps</Link>
+            </li>
           </ul>
         </section>
 
@@ -92,6 +93,13 @@ export default function Home({ latestArticles }) {
           <p>
             At RWTH Aachen University, I researched new ways to control smartphones by touch and pressure. One of
             the <Link href="/publications">papers</Link> received a Best Paper Honorable Mention at CHI 2018.
+          </p>
+        </section>
+
+        <section className={styles.contact}>
+          <h2>Contact</h2>
+          <p>
+            Questions or feedback about an app or an article? Write&nbsp;to <EmailLink address="feedback@linkandreas.de" />.
           </p>
         </section>
       </div>

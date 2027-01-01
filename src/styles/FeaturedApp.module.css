@@ -11,7 +11,7 @@
 /* The stage crops the pictures; every app has its own color. */
 .stage {
   position: relative;
-  height: 360px;
+  height: 376px;
   overflow: hidden;
   border-radius: 20px;
 }
@@ -22,31 +22,34 @@
 }
 
 .breathia {
-  height: 440px;
+  height: 460px;
   background-color: #2b1a33;
 }
 
 .breathia img:first-child {
-  top: 56px;
-  left: 48px;
-  width: 620px;
+  bottom: 44px;
+  left: 40px;
+  width: 600px;
 }
 
+/* The whole iPhone is visible. */
 .breathia img:last-child {
-  top: 72px;
-  right: 48px;
-  width: 210px;
+  top: 34px;
+  right: 56px;
+  width: 189px;
 }
 
 .timity {
   background-color: #0b3b47;
 }
 
+/* Ends below the countdown, between two cards. The shadow draws the edge of the iPhone. */
 .timity img {
-  top: 40px;
+  top: 36px;
   left: 50%;
-  width: 250px;
-  border-radius: 34px;
+  width: 218px;
+  border-radius: 30px;
+  box-shadow: 0 0 0 5px #05090b, 0 0 0 6px #4f6a73;
   transform: translateX(-50%);
 }
 
@@ -54,11 +57,13 @@
   background-color: #4a2708;
 }
 
+/* Large enough to read the list; the license itself runs out of the picture. */
 .licenses img {
-  top: 56px;
-  left: 40px;
-  width: 620px;
+  top: 60px;
+  left: 32px;
+  width: 920px;
   max-width: none;
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 45%));
 }
 
 .lidarzen {
@@ -69,15 +74,16 @@
 .lidarzen img {
   top: 50%;
   left: 50%;
-  width: 640px;
+  width: min(640px, 90%);
   transform: translate(-50%, -50%);
 }
 
 .caption {
   display: flex;
+  flex: 1;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
+  gap: 16px;
   padding-top: 18px;
 }
 
@@ -130,42 +136,38 @@
 
 .links {
   position: relative;
-  flex-shrink: 0;
+  align-self: flex-start;
 }
 
-@media only screen and (max-width: 700px) {
-  .stage {
-    height: 300px;
+@media only screen and (min-width: 701px) {
+  .wide .caption {
+    flex-direction: row;
+    gap: 24px;
   }
 
+  .wide .links {
+    flex-shrink: 0;
+  }
+}
+
+/* One device is enough here: the iPhone would cover the Mac. */
+@media only screen and (max-width: 700px) {
   .breathia {
-    height: 340px;
+    height: 440px;
   }
 
   .breathia img:first-child {
-    top: 40px;
-    left: 20px;
-    width: 440px;
-    max-width: none;
+    display: none;
   }
 
   .breathia img:last-child {
-    top: 76px;
-    right: 20px;
-    width: 150px;
+    right: auto;
+    left: 50%;
+    top: 24px;
+    transform: translateX(-50%);
   }
 
-  .timity img {
-    width: 220px;
-  }
-
-  .licenses img {
-    top: 40px;
-    left: 24px;
-    width: 520px;
-  }
-
-  .lidarzen img {
-    width: 92%;
+  .lidarzen {
+    height: 280px;
   }
 }

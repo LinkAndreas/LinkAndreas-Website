@@ -46,7 +46,7 @@ The build uses Puppeteer to render the link preview images, so it needs a workin
 | `src/pages/` | Pages, one file per route |
 | `src/components/` | Shared components, such as menu, footer and list items |
 | `src/data/AppData.js` | App list: name, links, icon, platforms and description |
-| `src/data/FeaturedApps.js` | Apps with a large picture on the start page |
+| `src/data/FeaturedApps.js` | Apps with a large picture on the start page; the others follow as small entries |
 | `src/data/ArticleData.js` | Article list: ID, date, title and description |
 | `src/data/PublicationData.js` | Publication list: papers and theses with their links |
 | `src/data/articles/` | Article text in Markdown |
