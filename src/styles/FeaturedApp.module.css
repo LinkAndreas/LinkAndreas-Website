@@ -1,0 +1,173 @@
+.featuredApp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* The stage crops the pictures; every app has its own color. */
+.stage {
+  position: relative;
+  height: 376px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.stage img {
+  position: absolute;
+  height: auto;
+}
+
+.breathia {
+  height: 460px;
+  background-color: #2b1a33;
+}
+
+.breathia img:first-child {
+  bottom: 44px;
+  left: 40px;
+  width: 600px;
+}
+
+/* The whole iPhone is visible. */
+.breathia img:last-child {
+  top: 34px;
+  right: 56px;
+  width: 189px;
+}
+
+.timity {
+  background-color: #0b3b47;
+}
+
+/* Ends below the countdown, between two cards. The shadow draws the edge of the iPhone. */
+.timity img {
+  top: 36px;
+  left: 50%;
+  width: 218px;
+  border-radius: 30px;
+  box-shadow: 0 0 0 5px #05090b, 0 0 0 6px #4f6a73;
+  transform: translateX(-50%);
+}
+
+.licenses {
+  background-color: #4a2708;
+}
+
+/* Large enough to read the list; the license itself runs out of the picture. */
+.licenses img {
+  top: 60px;
+  left: 32px;
+  width: 920px;
+  max-width: none;
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 45%));
+}
+
+.lidarzen {
+  height: 440px;
+  background-color: #17233d;
+}
+
+.lidarzen img {
+  top: 50%;
+  left: 50%;
+  width: min(640px, 90%);
+  transform: translate(-50%, -50%);
+}
+
+.caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+}
+
+.caption h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+}
+
+.caption h3 a {
+  color: white;
+  text-decoration: none;
+}
+
+/* The whole entry opens the website, the button lies above it. */
+.caption h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.caption h3 a:focus-visible {
+  outline: none;
+}
+
+.caption h3 a:focus-visible::after {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .featuredApp:hover h3 a {
+    color: #f77f00;
+  }
+}
+
+.caption .description {
+  padding-top: 4px;
+  font-size: 0.9375em;
+  line-height: 1.5;
+  color: #b3b3b3;
+  text-wrap: pretty;
+}
+
+.caption .platforms {
+  padding-top: 4px;
+  font-size: 0.8125em;
+  color: #8c8c8c;
+}
+
+.links {
+  position: relative;
+  align-self: flex-start;
+}
+
+@media only screen and (min-width: 701px) {
+  .wide .caption {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .wide .links {
+    flex-shrink: 0;
+  }
+}
+
+/* One device is enough here: the iPhone would cover the Mac. */
+@media only screen and (max-width: 700px) {
+  .breathia {
+    height: 440px;
+  }
+
+  .breathia img:first-child {
+    display: none;
+  }
+
+  .breathia img:last-child {
+    right: auto;
+    left: 50%;
+    top: 24px;
+    transform: translateX(-50%);
+  }
+
+  .lidarzen {
+    height: 280px;
+  }
+}

@@ -43,7 +43,7 @@
   outline-offset: 3px;
 }
 
-.navBar a[aria-current] {
+.navBar li a[aria-current] {
   color: white;
   text-decoration: underline;
   text-decoration-color: #f77f00;
