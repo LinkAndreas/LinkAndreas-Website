@@ -1,0 +1,55 @@
+.compactApps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 40px;
+}
+
+.compactApp {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+  text-decoration: none;
+}
+
+.compactApp img {
+  width: 52px;
+  height: 52px;
+}
+
+.compactApp strong,
+.compactApp span span {
+  display: block;
+}
+
+.compactApp strong {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.compactApp .description {
+  padding-top: 2px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.compactApp .availability {
+  padding-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+}
+
+@media (hover: hover) {
+  .compactApp:hover strong {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 600px) {
+  .compactApps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}

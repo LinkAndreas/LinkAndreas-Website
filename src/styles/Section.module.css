@@ -1,0 +1,53 @@
+/* The label stands left of the content, and above it where the page is narrow. */
+.section {
+  display: grid;
+  grid-template-columns: var(--label-width) minmax(0, 1fr);
+  column-gap: var(--label-gap);
+  margin-top: var(--section-gap);
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+/* Follows on the same subject, such as the next group of a list. */
+.close {
+  margin-top: clamp(44px, 5vw, 60px);
+}
+
+.label h2 {
+  line-height: 1.4;
+}
+
+.label a {
+  display: inline-block;
+  padding: 10px 0;
+  font-size: 0.9375rem;
+  line-height: 24px;
+}
+
+.text p {
+  max-width: 38em;
+}
+
+.text p + p {
+  padding-top: 16px;
+}
+
+@media (max-width: 860px) {
+  .section {
+    display: block;
+    padding-top: 24px;
+  }
+
+  .label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 24px;
+    padding-bottom: 20px;
+  }
+
+  .label a {
+    margin: -10px 0;
+  }
+}

@@ -1,9 +1,18 @@
 import React from "react";
 import Image from "next/image";
-import styles from "../styles/CompactApp.module.css";
+import styles from "../styles/CompactApps.module.css";
+
+/** Apps as small entries in two columns. */
+export default function CompactApps({ apps }) {
+  return (
+    <ul className={styles.compactApps}>
+      {apps.map((app) => <CompactApp key={app.name} app={app} />)}
+    </ul>
+  );
+}
 
 /** An app as a small entry without a picture; the whole entry is a link. */
-export default function CompactApp({ app }) {
+function CompactApp({ app }) {
   const { name, description, icon, platforms, website, appStore, webApp } = app;
   const availability = webApp ? "In your browser" : appStore ? platforms : `Coming soon for ${platforms}`;
 

@@ -1,0 +1,7 @@
+.pageHeader p {
+  max-width: 36em;
+  padding-top: 16px;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}

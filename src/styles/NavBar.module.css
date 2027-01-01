@@ -1,76 +1,62 @@
 /* Same side padding and width as the page content (App.module.css). */
-.header {
-  width: 100%;
-  padding: 12px 8% 0;
-}
-
 .navBar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 800px;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
   margin: 0 auto;
+  padding: 16px var(--gutter) 0;
 }
 
 .navBar ul {
   display: flex;
-  gap: 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 32px;
 }
 
 /* 44px high, easy to tap. */
 .navBar a {
   display: block;
   padding: 10px 0;
-  color: #b3b3b3;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
   line-height: 24px;
   text-decoration: none;
 }
 
 .navBar .name {
-  color: white;
-  font-size: 1.25em;
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.navBar a:hover {
-  color: #f77f00;
-}
-
-.navBar a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
+@media (hover: hover) {
+  .navBar a:hover {
+    color: var(--text);
+  }
 }
 
 .navBar li a[aria-current] {
-  color: white;
+  color: var(--text);
   text-decoration: underline;
-  text-decoration-color: #f77f00;
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
-  text-underline-offset: 7px;
+  text-underline-offset: 8px;
 }
 
-@media only screen and (min-width: 800px) {
-  .header {
-    padding-left: 64px;
-    padding-right: 64px;
-  }
-}
-
-@media only screen and (max-width: 600px) {
+@media (max-width: 600px) {
   .navBar {
     display: block;
+    padding-top: 12px;
   }
 
   .navBar ul {
-    gap: 22px;
+    gap: 24px;
   }
 }
 
-@media only screen and (max-width: 350px) {
+@media (max-width: 350px) {
   .navBar ul {
     gap: 14px;
-    font-size: 0.9375em;
   }
 }

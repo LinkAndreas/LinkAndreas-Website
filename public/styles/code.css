@@ -1,7 +1,37 @@
+pre {
+  margin: 28px 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
 .hljs {
-  font-size: 15px;
-  background: #00000000;
+  width: max-content;
+  min-width: 100%;
+  padding: 20px 24px;
   color: #e0e2e4;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  color: #e0e2e4;
+}
+
+pre code {
+  font-size: inherit;
+  white-space: pre;
+}
+
+/* A block without a language has no .hljs around its code. */
+pre > code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding: 20px 24px;
 }
 
 .hljs::selection,
@@ -22,7 +52,7 @@
 .hljs-comment,
 .hljs-meta,
 .hljs-meta .hljs-keyword {
-  color: #707880;
+  color: #8e969e;
 }
 
 .hljs-number,

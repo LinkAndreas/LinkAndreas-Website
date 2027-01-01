@@ -1,107 +1,59 @@
-.about {
-  width: 100%;
-  max-width: 800px;
-}
-
 .intro {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  column-gap: 40px;
-  align-items: start;
+  grid-template-columns: 340px minmax(0, 1fr);
+  column-gap: 72px;
+  align-items: center;
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
 }
 
 .text p {
-  padding-bottom: 14px;
-  font-size: 1em;
-  line-height: 1.6;
-  text-wrap: pretty;
-  color: #b3b3b3;
+  max-width: 34em;
+  padding-bottom: 16px;
 }
 
 .text .role {
-  padding-bottom: 0;
-  font-weight: 600;
-  color: #e0e2e4;
+  padding: 16px 0 0;
+  font-size: 1.1875rem;
+  color: var(--text);
 }
 
 .text .location {
-  padding-bottom: 20px;
-  color: #8c8c8c;
-}
-
-.about p a {
-  color: white;
-  text-decoration: underline;
-  text-decoration-color: #8c8c8c;
-  text-underline-offset: 3px;
-}
-
-.about p a:hover {
-  color: #f77f00;
-  text-decoration-color: currentColor;
-}
-
-.about p a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
-.about section {
-  margin-top: 48px;
-}
-
-.sectionHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #262626;
-}
-
-.sectionHeader h2 {
-  margin: 0;
-  font-size: 1.25em;
-}
-
-.sectionHeader p {
-  font-size: 0.875em;
-  color: #8c8c8c;
+  padding-bottom: 24px;
+  color: var(--text-tertiary);
 }
 
 .degrees {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin: 0;
-  padding: 24px 0 0;
-  list-style: none;
-}
-
-.degrees h3 {
-  font-size: 1em;
-  font-weight: 600;
-  line-height: 1.4;
-  color: white;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
 }
 
 .degrees p {
   padding-top: 4px;
-  font-size: 0.875em;
-  line-height: 1.5;
-  color: #8c8c8c;
+  font-size: 1rem;
+  color: var(--text-tertiary);
 }
 
-@media only screen and (max-width: 700px) {
+@media (max-width: 760px) {
   .intro {
     display: block;
   }
 
-  .text {
-    padding-top: 28px;
+  .portrait {
+    aspect-ratio: 5 / 4;
+    margin-bottom: 28px;
+    object-fit: cover;
+    object-position: 50% 8%;
   }
+}
 
+@media (max-width: 600px) {
   .degrees {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
