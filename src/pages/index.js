@@ -37,14 +37,21 @@ export default function Home({ latestArticles }) {
             images: [previewImage("home", "Andreas Link: Apps for iPhone, iPad and Mac")],
           })
         }
-        {jsonLd({ ...authorJsonLd, jobTitle: "Senior Software Engineer" })}
+        {
+          jsonLd({
+            ...authorJsonLd,
+            jobTitle: "Senior Software Engineer",
+            worksFor: { "@type": "Organization", name: "adesso SE" },
+            alumniOf: { "@type": "CollegeOrUniversity", name: "RWTH Aachen University" },
+          })
+        }
       </Head>
       <div className={styles.intro}>
         <div>
           <h1>I build apps for iPhone, iPad and Mac.</h1>
           <p>
-            I’m Andreas Link, Senior Software Engineer at adesso&nbsp;SE in Karlsruhe. In my own time, I make the apps
-            below and write about what I learn along the way.
+            I’m Andreas Link, Senior Software Engineer at adesso&nbsp;SE in Karlsruhe and an AI&nbsp;enthusiast. In my
+            own time, I make the apps below and write about what I learn along the way.
           </p>
           <ProfileLinks />
         </div>
@@ -128,7 +135,7 @@ function generateRssFeed() {
 }
 
 function generateSitemap() {
-  const pages = ['/', '/articles', '/apps', '/publications', '/about', '/imprint', '/privacy'].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`);
+  const pages = ['/', '/articles', '/apps', '/publications', '/imprint', '/privacy'].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`);
   const posts = articles.map(({ id }) => `  <url><loc>${SITE_URL}/articles/${id}</loc><lastmod>${id}</lastmod></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
