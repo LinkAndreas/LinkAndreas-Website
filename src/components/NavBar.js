@@ -16,13 +16,13 @@ export default function NavBar() {
   /** "page" for the page itself, "true" for a page below it, such as an article. */
   function ariaCurrent(href) {
     if (pathname === href) return "page";
-    return pathname.startsWith(`${href}/`) ? "true" : undefined;
+    return href !== "/" && pathname.startsWith(`${href}/`) ? "true" : undefined;
   }
 
   return (
     <header className={styles.header}>
       <div className={styles.navBar}>
-        <Link className={styles.name} href="/articles">Andreas Link</Link>
+        <Link className={styles.name} href="/" aria-current={ariaCurrent("/")}>Andreas Link</Link>
         <nav aria-label="Main">
           <ul>
             {navItems.map(({ label, href }) => (
