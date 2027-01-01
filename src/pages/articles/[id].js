@@ -63,7 +63,7 @@ export default function Article({ article, newer, older }) {
               description: article.metaDescription,
               path: `/articles/${article.id}`,
               images: [preview],
-              article: { publishedTime: article.id, authors: [`${SITE_URL}/about`] },
+              article: { publishedTime: article.id, authors: [SITE_URL] },
             })
           }
           {
