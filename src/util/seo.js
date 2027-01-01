@@ -5,11 +5,11 @@ import { generateNextSeo } from "next-seo/pages";
 export const SITE_URL = "https://linkandreas.de";
 export const AUTHOR = "Andreas Link";
 
-/** The author as schema.org data, for the About page and as the author of the articles. */
+/** The author as schema.org data, for the start page and as the author of the articles. */
 export const authorJsonLd = {
   "@type": "Person",
   name: AUTHOR,
-  url: `${SITE_URL}/about`,
+  url: SITE_URL,
   sameAs: ["https://github.com/LinkAndreas"],
 };
 

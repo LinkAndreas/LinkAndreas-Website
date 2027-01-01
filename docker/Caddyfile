@@ -23,7 +23,7 @@
 	header @hashed Cache-Control "public, max-age=31536000, immutable"
 	@images path /images/* *.ico /favicon.svg /apple-touch-icon.png
 	header @images Cache-Control "public, max-age=604800"
-	# Page URLs have no extension (/about) or end in .html.
+	# Page URLs have no extension (/apps) or end in .html.
 	@pages path_regexp (^[^.]*$|\.html$)
 	header @pages Cache-Control "no-cache"
 
@@ -31,13 +31,17 @@
 	@licenses path /licenses /licenses/ /licenses.html
 	redir @licenses https://licenses.linkandreas.de/ permanent
 
+	# The former About page; the start page introduces the author now.
+	@about path /about /about/ /about.html
+	redir @about / permanent
+
 	# The German names of the legal pages.
 	@impressum path /impressum /impressum/
 	redir @impressum /imprint permanent
 	@datenschutz path /datenschutz /datenschutz/
 	redir @datenschutz /privacy permanent
 
-	# The export writes /about as about.html, like GitHub Pages resolved it.
+	# The export writes /apps as apps.html, like GitHub Pages resolved it.
 	try_files {path} {path}.html {path}/index.html
 	file_server
 
