@@ -4,10 +4,10 @@ import { useRouter } from "next/router";
 import styles from "../styles/NavBar.module.css";
 
 const navItems = [
+  { label: "Home", href: "/" },
   { label: "Articles", href: "/articles" },
   { label: "Apps", href: "/apps" },
   { label: "Publications", href: "/publications" },
-  { label: "About", href: "/about" },
 ];
 
 export default function NavBar() {
