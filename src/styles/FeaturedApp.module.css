@@ -1,173 +1,193 @@
+/* `--glow` is the color of the app, behind its picture. */
 .featuredApp {
   position: relative;
   display: flex;
   flex-direction: column;
+  grid-column: span 5;
+  overflow: hidden;
+  border-radius: 24px;
+  background: radial-gradient(90% 60% at 50% 30%, var(--glow), transparent) var(--surface);
 }
 
 .wide {
-  grid-column: 1 / -1;
+  grid-column: span 7;
 }
 
-/* The stage crops the pictures; every app has its own color. */
+/* The stage crops the pictures. */
 .stage {
   position: relative;
-  height: 376px;
+  height: 360px;
   overflow: hidden;
-  border-radius: 20px;
 }
 
 .stage img {
   position: absolute;
+  max-width: none;
   height: auto;
 }
 
 .breathia {
-  height: 460px;
-  background-color: #2b1a33;
+  --glow: #3d1f47;
 }
 
-.breathia img:first-child {
-  bottom: 44px;
-  left: 40px;
-  width: 600px;
+.breathia .stage img:first-child {
+  top: 74px;
+  left: 30px;
+  width: 470px;
 }
 
-/* The whole iPhone is visible. */
-.breathia img:last-child {
-  top: 34px;
-  right: 56px;
-  width: 189px;
+.breathia .stage img:last-child {
+  top: 32px;
+  right: 32px;
+  width: 168px;
 }
 
 .timity {
-  background-color: #0b3b47;
+  --glow: #0c4250;
 }
 
-/* Ends below the countdown, between two cards. The shadow draws the edge of the iPhone. */
-.timity img {
+/* The shadow draws the edge of the iPhone. */
+.timity .stage img {
   top: 36px;
   left: 50%;
-  width: 218px;
-  border-radius: 30px;
-  box-shadow: 0 0 0 5px #05090b, 0 0 0 6px #4f6a73;
+  width: 228px;
+  border-radius: 32px;
+  box-shadow: 0 0 0 5px #05090b, 0 0 0 6px #56707a;
   transform: translateX(-50%);
 }
 
 .licenses {
-  background-color: #4a2708;
+  --glow: #4b2b0e;
 }
 
 /* Large enough to read the list; the license itself runs out of the picture. */
-.licenses img {
-  top: 60px;
+.licenses .stage img {
+  top: 40px;
   left: 32px;
-  width: 920px;
-  max-width: none;
+  width: 840px;
   filter: drop-shadow(0 0 1px rgb(255 255 255 / 45%));
 }
 
 .lidarzen {
-  height: 440px;
-  background-color: #17233d;
+  --glow: #1f3157;
 }
 
-.lidarzen img {
-  top: 50%;
+.lidarzen .stage img {
+  top: 54%;
   left: 50%;
-  width: min(640px, 90%);
+  width: min(530px, 92%);
   transform: translate(-50%, -50%);
 }
 
+/* Separates the picture from the text, also where it is cropped. */
 .caption {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 18px;
+  padding: 24px 28px 28px;
+  background: var(--surface);
 }
 
-.caption h3 {
-  font-size: 1.25em;
-  font-weight: 600;
+.title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
-.caption h3 a {
-  color: white;
+.title img {
+  width: 48px;
+  height: 48px;
+}
+
+.title h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.title h3 a {
   text-decoration: none;
 }
 
-/* The whole entry opens the website, the button lies above it. */
-.caption h3 a::after {
+.platforms {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+}
+
+.description {
+  padding: 16px 0 20px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* The whole card opens the website, the buttons lie above it. */
+.title h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 20px;
-}
-
-.caption h3 a:focus-visible {
-  outline: none;
-}
-
-.caption h3 a:focus-visible::after {
-  outline: 2px solid white;
-  outline-offset: 4px;
-}
-
-@media (hover: hover) {
-  .featuredApp:hover h3 a {
-    color: #f77f00;
-  }
-}
-
-.caption .description {
-  padding-top: 4px;
-  font-size: 0.9375em;
-  line-height: 1.5;
-  color: #b3b3b3;
-  text-wrap: pretty;
-}
-
-.caption .platforms {
-  padding-top: 4px;
-  font-size: 0.8125em;
-  color: #8c8c8c;
 }
 
 .links {
   position: relative;
   align-self: flex-start;
+  margin-top: auto;
 }
 
-@media only screen and (min-width: 701px) {
-  .wide .caption {
-    flex-direction: row;
-    gap: 24px;
-  }
+/* The ring goes around the whole card, which would cut off the one of its link. */
+.featuredApp:has(h3 a:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
 
-  .wide .links {
-    flex-shrink: 0;
+.title h3 a:focus-visible {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .featuredApp:hover h3 a {
+    color: var(--accent);
   }
 }
 
-/* One device is enough here: the iPhone would cover the Mac. */
-@media only screen and (max-width: 700px) {
-  .breathia {
-    height: 440px;
+/* Two columns of equal width, too narrow for a Mac next to an iPhone. */
+@media (max-width: 1000px) {
+  .featuredApp {
+    grid-column: span 6;
   }
 
-  .breathia img:first-child {
+  .breathia .stage img:first-child {
     display: none;
   }
 
-  .breathia img:last-child {
+  .breathia .stage img:last-child {
+    top: 36px;
     right: auto;
     left: 50%;
-    top: 24px;
+    width: 228px;
     transform: translateX(-50%);
   }
+}
 
-  .lidarzen {
-    height: 280px;
+@media (max-width: 760px) {
+  .featuredApp {
+    grid-column: auto;
+    border-radius: 20px;
+  }
+
+  .stage {
+    height: 300px;
+  }
+
+  .lidarzen .stage {
+    height: 250px;
+  }
+
+  .licenses .stage img {
+    left: 24px;
+    width: 760px;
+  }
+
+  .caption {
+    padding: 20px 20px 24px;
   }
 }

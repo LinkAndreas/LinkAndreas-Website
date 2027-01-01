@@ -1,45 +1,17 @@
 .legalPage {
-  width: 100%;
-  max-width: 800px;
+  max-width: 720px;
 }
 
 .legalPage h1 {
-  font-size: min(2em, 7.6vw);
-  padding-bottom: 8px;
+  padding-bottom: 20px;
 }
 
 .legalPage h2 {
-  margin-top: 28px;
+  margin-top: 40px;
   margin-bottom: 8px;
-  font-size: 1em;
-}
-
-.legalPage p,
-.legalPage address {
-  margin: 0;
-  font-size: 1em;
-  line-height: 1.6;
-  color: #b3b3b3;
 }
 
 .legalPage p + p,
 .legalPage address + p {
-  margin-top: 12px;
-}
-
-.legalPage a {
-  color: white;
-  text-decoration: underline;
-  text-decoration-color: #8c8c8c;
-  text-underline-offset: 3px;
-}
-
-.legalPage a:hover {
-  color: #f77f00;
-  text-decoration-color: currentColor;
-}
-
-.legalPage a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
+  margin-top: 14px;
 }

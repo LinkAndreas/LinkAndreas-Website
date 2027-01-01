@@ -1,16 +1,16 @@
 .linkButtons {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .linkButtons a {
-  min-width: 92px;
+  min-width: 88px;
   padding: 8px 16px;
+  border: 1px solid #47474c;
   border-radius: 20px;
-  background-color: #262626;
-  color: #e0e2e4;
-  font-size: 0.875em;
+  color: var(--text);
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 20px;
   text-align: center;
@@ -24,49 +24,48 @@
   transition: background-color 0.15s;
 }
 
+.linkButtons .primary {
+  border-color: var(--text);
+  background-color: var(--text);
+  color: #1d1d1f;
+}
+
 /* Only with a mouse: after a tap, touch screens would keep the hover color. */
 @media (hover: hover) {
   .linkButtons a:hover {
-    background-color: #3a3a3a;
+    background-color: var(--control);
+  }
+
+  .linkButtons .primary:hover {
+    background-color: #d2d2d7;
   }
 }
 
 .linkButtons a:active {
-  background-color: #4a4a4a;
+  background-color: var(--control-hover);
   transition-duration: 0s;
 }
 
-.linkButtons a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
-.linkButtons .primary {
-  background-color: #331c05;
-  color: #ff9a2e;
-}
-
-@media (hover: hover) {
-  .linkButtons .primary:hover {
-    background-color: #4d2a08;
-  }
-}
-
 .linkButtons .primary:active {
-  background-color: #663a0d;
+  background-color: #b4b4ba;
+}
+
+.linkButtons a:focus-visible {
+  outline-offset: 3px;
+  border-radius: 20px;
 }
 
 /* 44px high, easy to tap. */
-@media only screen and (max-width: 700px) {
-  .linkButtons a {
-    padding: 12px 16px;
+@media (max-width: 760px) {
+  .linkButtons a,
+  .linkButtons a:focus-visible {
+    padding: 11px 16px;
     border-radius: 22px;
   }
 }
 
-@media only screen and (max-width: 340px) {
+@media (max-width: 340px) {
   .linkButtons a {
     min-width: 0;
-    padding: 12px;
   }
 }

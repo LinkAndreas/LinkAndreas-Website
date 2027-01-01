@@ -1,7 +1,7 @@
 import React from "react";
 import Head from "next/head";
 import LinkButtons from "../components/LinkButtons.js";
-import styles from "../styles/ListPage.module.css";
+import PageHeader from "../components/PageHeader.js";
 
 export default function NotFound() {
   return (
@@ -9,14 +9,11 @@ export default function NotFound() {
       <Head>
         <title>Page not found – Andreas Link</title>
       </Head>
-      <div className={styles.listPage}>
-        <header>
-          <h1>Page not found</h1>
-          <p>There is no page at this address. It may have moved, or the link has a typo.</p>
-        </header>
-        <div className={styles.actions}>
-          <LinkButtons links={[{ label: "Articles", href: "/articles" }, { label: "Apps", href: "/apps" }]} />
-        </div>
+      <PageHeader title="Page not found">
+        There is no page at this address. It may have moved, or the link has a typo.
+      </PageHeader>
+      <div style={{ marginTop: 28 }}>
+        <LinkButtons links={[{ label: "Apps", href: "/apps" }, { label: "Articles", href: "/articles" }]} />
       </div>
     </>
   );

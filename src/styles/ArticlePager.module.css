@@ -1,55 +1,30 @@
 .articlePager {
-  width: 100%;
-  max-width: 800px;
-  margin-top: 48px;
-  padding-top: 24px;
-  border-top: 1px solid #262626;
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
 }
 
 .articlePager ul {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px 40px;
-  margin: 0;
-  padding: 0 0 20px;
-  list-style: none;
 }
 
 .articlePager p {
   padding-bottom: 4px;
-  font-size: 0.875em;
-  color: #8c8c8c;
-}
-
-.articlePager a {
-  color: white;
-  text-decoration: underline;
-  text-decoration-color: #8c8c8c;
-  text-underline-offset: 3px;
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
 }
 
 .articlePager li a {
+  display: block;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.45;
+  text-decoration: none;
 }
 
-.articlePager > a {
-  display: inline-block;
-  padding: 10px 0;
-}
-
-.articlePager a:hover {
-  color: #f77f00;
-  text-decoration-color: currentColor;
-}
-
-.articlePager a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
-@media only screen and (max-width: 700px) {
+@media (max-width: 600px) {
   .articlePager ul {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

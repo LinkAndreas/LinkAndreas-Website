@@ -1,11 +1,23 @@
 .appItem {
   position: relative;
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
   column-gap: 20px;
   align-items: center;
-  padding: 20px 0;
-  border-top: 1px solid #262626;
+  padding: 24px 0;
+}
+
+.appItem + .appItem {
+  border-top: 1px solid var(--line);
+}
+
+/* The line of the section is already above the first entry. */
+.appItem:first-child {
+  padding-top: 0;
+}
+
+.appItem:last-child {
+  padding-bottom: 0;
 }
 
 .icon {
@@ -13,13 +25,7 @@
   height: 64px;
 }
 
-.appItem h3 {
-  font-size: 1.125em;
-  font-weight: 600;
-}
-
 .appItem h3 a {
-  color: white;
   text-decoration: none;
 }
 
@@ -30,36 +36,32 @@
   inset: 0;
 }
 
-.appItem h3 a:hover {
-  color: #f77f00;
+@media (hover: hover) {
+  .appItem:hover h3 a {
+    color: var(--accent);
+  }
 }
 
-.appItem .description {
+.description {
   padding-top: 2px;
-  font-size: 0.9375em;
+  font-size: 1rem;
   line-height: 1.5;
-  color: #b3b3b3;
-  text-wrap: pretty;
 }
 
-.appItem .platforms {
+.platforms {
   padding-top: 4px;
-  font-size: 0.8125em;
-  color: #8c8c8c;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-tertiary);
 }
 
 .links {
   position: relative;
 }
 
-.appItem a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
-}
-
-@media only screen and (max-width: 700px) {
+@media (max-width: 700px) {
   .appItem {
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 56px minmax(0, 1fr);
     column-gap: 16px;
     align-items: start;
   }
@@ -71,6 +73,6 @@
 
   .links {
     grid-column: 2;
-    padding-top: 12px;
+    padding-top: 14px;
   }
 }

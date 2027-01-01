@@ -1,23 +1,23 @@
 import React from 'react';
+import "@fontsource-variable/inter";
+import "../../public/styles/styles.css";
+import "../../public/styles/code.css";
 import Head from "next/head";
 import { generateDefaultSeo } from "next-seo/pages";
 import NavBar from "../components/NavBar.js";
 import Footer from "../components/Footer.js";
 import styles from "../styles/App.module.css";
 
-import "bootstrap/dist/css/bootstrap.min.css";
-import "../../public/styles/code.css";
-import "../../public/styles/styles.css";
-
 function DefaultLayout({ children }) {
   return (
-    <div className={styles.appContainer}>
+    <>
+      <a className={styles.skipLink} href="#content">Skip to content</a>
       <NavBar />
-      <main className={styles.content}>
+      <main className={styles.content} id="content" tabIndex={-1}>
         {children}
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
 
