@@ -87,16 +87,20 @@
   border-radius: 12px;
 }
 
-/* Transparent pictures with white text stay on a dark ground. */
-@media (prefers-color-scheme: light) {
-  .body img[data-dark] {
-    padding: 24px;
-    background: #151517;
-  }
+/* They are transparent, so round corners would only cut off lines at the edge. */
+.body img[data-mode] {
+  border-radius: 0;
+}
+
+/* Pictures with a light version: only the one for the current mode is shown. */
+:global(html:not([data-theme="light"])) .body img[data-mode="light"],
+:global(html[data-theme="light"]) .body img[data-mode="dark"] {
+  display: none;
 }
 
 .body > :first-child,
-.body > :first-child > img:first-child {
+.body > :first-child > img:first-child,
+.body > :first-child > img[data-mode="dark"]:first-child + img[data-mode="light"] {
   margin-top: 0;
 }
 

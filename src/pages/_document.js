@@ -1,5 +1,6 @@
 import React from 'react';
 import { Html, Head, Main, NextScript } from 'next/document';
+import { themeScript } from '../util/theme.js';
 
 export default function Document() {
   return (
@@ -7,6 +8,7 @@ export default function Document() {
     // build removes the -webkit- property from the style sheets.
     <Html lang="en" style={{ WebkitTextSizeAdjust: "100%" }}>
       <Head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Browsers keep the icon for days: count up ?v= when it changes. */}
         <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
         <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />

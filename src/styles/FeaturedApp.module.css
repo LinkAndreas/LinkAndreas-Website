@@ -79,22 +79,20 @@
   transform: translate(-50%, -50%);
 }
 
-@media (prefers-color-scheme: light) {
-  .breathia {
-    --glow: #e6cdee;
-  }
+:global([data-theme="light"]) .breathia {
+  --glow: #e6cdee;
+}
 
-  .timity {
-    --glow: #bfe1e9;
-  }
+:global([data-theme="light"]) .timity {
+  --glow: #bfe1e9;
+}
 
-  .licenses {
-    --glow: #f5d9bd;
-  }
+:global([data-theme="light"]) .licenses {
+  --glow: #f5d9bd;
+}
 
-  .lidarzen {
-    --glow: #b9caec;
-  }
+:global([data-theme="light"]) .lidarzen {
+  --glow: #b9caec;
 }
 
 /* Separates the picture from the text, also where it is cropped. */
