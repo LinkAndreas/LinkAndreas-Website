@@ -23,6 +23,7 @@
 .icon {
   width: 64px;
   height: 64px;
+  filter: var(--icon-edge);
 }
 
 .appItem h3 a {

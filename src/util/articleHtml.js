@@ -36,7 +36,10 @@ function Code({ className, children }) {
   );
 }
 
-/** Images are named without their folder, public/images. */
-function Image({ src, alt }) {
-  return <img src={`/images/${src}`} alt={alt ?? ""} width={500} height={500} loading="lazy" decoding="async" />;
+/**
+ * Images are named without their folder, public/images. The title "dark" marks a transparent image that
+ * needs a dark background, also in light mode: ![Diagram](diagram.svg "dark")
+ */
+function Image({ src, alt, title }) {
+  return <img src={`/images/${src}`} alt={alt ?? ""} data-dark={title === "dark" || undefined} width={500} height={500} loading="lazy" decoding="async" />;
 }

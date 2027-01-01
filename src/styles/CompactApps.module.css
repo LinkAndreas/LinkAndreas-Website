@@ -15,6 +15,7 @@
 .compactApp img {
   width: 52px;
   height: 52px;
+  filter: var(--icon-edge);
 }
 
 .compactApp strong,

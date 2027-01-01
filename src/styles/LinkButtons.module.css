@@ -7,7 +7,7 @@
 .linkButtons a {
   min-width: 88px;
   padding: 8px 16px;
-  border: 1px solid #47474c;
+  border: 1px solid var(--control-line);
   border-radius: 20px;
   color: var(--text);
   font-size: 0.875rem;
@@ -27,7 +27,7 @@
 .linkButtons .primary {
   border-color: var(--text);
   background-color: var(--text);
-  color: #1d1d1f;
+  color: var(--background);
 }
 
 /* Only with a mouse: after a tap, touch screens would keep the hover color. */
@@ -37,7 +37,7 @@
   }
 
   .linkButtons .primary:hover {
-    background-color: #d2d2d7;
+    background-color: var(--primary-hover);
   }
 }
 
@@ -47,7 +47,7 @@
 }
 
 .linkButtons .primary:active {
-  background-color: #b4b4ba;
+  background-color: var(--primary-active);
 }
 
 .linkButtons a:focus-visible {
