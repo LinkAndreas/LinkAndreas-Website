@@ -7,6 +7,10 @@ export default function Document() {
     // build removes the -webkit- property from the style sheets.
     <Html lang="en" style={{ WebkitTextSizeAdjust: "100%" }}>
       <Head>
+        {/* Browsers keep the icon for days: count up ?v= when it changes. */}
+        <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+        <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
         <link rel="alternate" type="application/rss+xml" title="linkandreas.de" href="https://linkandreas.de/rss.xml" />
       </Head>
       <body>

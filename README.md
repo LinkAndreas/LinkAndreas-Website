@@ -53,6 +53,7 @@ The build uses Puppeteer to render the link preview images, so it needs a workin
 | `src/util/` | Article Markdown to HTML, search engine metadata and the template of the link preview images |
 | `src/styles/` · `public/styles/` | CSS Modules · global styles; the colors (dark and light mode), widths and gaps of the whole site are at the top of `styles.css` |
 | `public/images/` | Images |
+| `public/favicon.svg` | Icon in the browser tab; `favicon.ico` (16, 32 and 48 pixels) and `apple-touch-icon.png` (180 pixels, square) are drawn from it |
 | `docker/Caddyfile` | Web server: headers, caching, redirects and 404 page |
 
 ## Adding an article
