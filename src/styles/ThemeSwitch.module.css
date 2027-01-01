@@ -1,0 +1,44 @@
+/* 44px, easy to tap; the icon itself lines up with the edge of the page. */
+.themeSwitch {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.themeSwitch svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.themeSwitch:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .themeSwitch:hover {
+    color: var(--text);
+  }
+}
+
+:global([data-theme="light"]) .sun,
+:global([data-theme="dark"]) .moon {
+  display: none;
+}
+
+/* Without JavaScript, the switch can't work. */
+:global(html:not([data-theme])) .themeSwitch {
+  display: none;
+}

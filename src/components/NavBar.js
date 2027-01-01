@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import ThemeSwitch from "./ThemeSwitch.js";
 import styles from "../styles/NavBar.module.css";
 
 const navItems = [
@@ -22,7 +23,7 @@ export default function NavBar() {
   return (
     <header className={styles.navBar}>
       <Link className={styles.name} href="/" aria-current={ariaCurrent("/")}>Andreas Link</Link>
-      <nav aria-label="Main">
+      <nav className={styles.menu} aria-label="Main">
         <ul>
           {navItems.map(({ label, href }) => (
             <li key={href}>
@@ -31,6 +32,7 @@ export default function NavBar() {
           ))}
         </ul>
       </nav>
+      <ThemeSwitch className={styles.themeSwitch} />
     </header>
   );
 }

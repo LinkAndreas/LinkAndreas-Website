@@ -1,7 +1,6 @@
 /* Same side padding and width as the page content (App.module.css). */
 .navBar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   max-width: calc(var(--page-width) + 2 * var(--gutter));
   margin: 0 auto;
@@ -44,10 +43,28 @@
   text-underline-offset: 8px;
 }
 
+.menu {
+  margin-left: auto;
+}
+
+.themeSwitch {
+  margin-left: 20px;
+}
+
+/* The menu moves below the name and the switch. */
 @media (max-width: 600px) {
   .navBar {
-    display: block;
+    flex-wrap: wrap;
     padding-top: 12px;
+  }
+
+  .menu {
+    order: 1;
+    width: 100%;
+  }
+
+  .themeSwitch {
+    margin-left: auto;
   }
 
   .navBar ul {

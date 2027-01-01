@@ -21,7 +21,7 @@ export default function Privacy() {
       <div className={styles.legalPage}>
         <h1>Privacy Policy</h1>
         <p>
-          Effective date: December 31, 2026
+          Effective date: January 1, 2027
         </p>
 
         <h2>This website</h2>
@@ -37,6 +37,14 @@ export default function Privacy() {
           version. This information is processed only to deliver the website and to keep it secure and stable
           (Art. 6(1)(f) GDPR; my legitimate interest is a secure, working website). My web server does not write
           access logs.
+        </p>
+
+        <h2>Light and dark mode</h2>
+        <p>
+          The website follows the light or dark setting of your device. If you choose the other mode with the switch
+          at the top, your browser stores that choice on your device (local storage), so that it applies the next
+          time too. It is never sent to me, and it is removed when you switch back to the setting of your device or
+          clear the website data in your browser.
         </p>
 
         <h2>Hosting and delivery</h2>
