@@ -37,9 +37,20 @@ function Code({ className, children }) {
 }
 
 /**
- * Images are named without their folder, public/images. The title "dark" marks a transparent image that
- * needs a dark background, also in light mode: ![Diagram](diagram.svg "dark")
+ * Images are named without their folder, public/images. With the title "light version", light mode shows
+ * the image with "_light" added to its name: ![Diagram](diagram.svg "light version")
+ * Browsers download only the one they show, because lazy images that are hidden don't load.
  */
 function Image({ src, alt, title }) {
-  return <img src={`/images/${src}`} alt={alt ?? ""} data-dark={title === "dark" || undefined} width={500} height={500} loading="lazy" decoding="async" />;
+  const image = (name, mode) => (
+    <img src={`/images/${name}`} alt={alt ?? ""} data-mode={mode} width={500} height={500} loading="lazy" decoding="async" />
+  );
+  if (title !== "light version") return image(src);
+
+  return (
+    <>
+      {image(src, "dark")}
+      {image(src.replace(/(\.\w+)$/, "_light$1"), "light")}
+    </>
+  );
 }

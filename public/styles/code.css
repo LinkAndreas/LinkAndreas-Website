@@ -12,19 +12,17 @@
   --code-type: #de935f;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --code: #2a2a2e;
-    --code-selection: #cfe0f5;
-    --code-title: #855600;
-    --code-comment: #666b72;
-    --code-number: #b02a2a;
-    --code-string: #4a6700;
-    --code-attribute: #7d3f98;
-    --code-keyword: #1c5c9b;
-    --code-variable: #17665f;
-    --code-type: #a04409;
-  }
+[data-theme="light"] {
+  --code: #2a2a2e;
+  --code-selection: #cfe0f5;
+  --code-title: #855600;
+  --code-comment: #666b72;
+  --code-number: #b02a2a;
+  --code-string: #4a6700;
+  --code-attribute: #7d3f98;
+  --code-keyword: #1c5c9b;
+  --code-variable: #17665f;
+  --code-type: #a04409;
 }
 
 pre {

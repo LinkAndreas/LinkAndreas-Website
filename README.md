@@ -51,14 +51,14 @@ The build uses Puppeteer to render the link preview images, so it needs a workin
 | `src/data/PublicationData.js` | Publication list: papers and theses with their links |
 | `src/data/articles/` | Article text in Markdown |
 | `src/util/` | Article Markdown to HTML, search engine metadata and the template of the link preview images |
-| `src/styles/` · `public/styles/` | CSS Modules · global styles; the colors (dark and light mode), widths and gaps of the whole site are at the top of `styles.css` |
+| `src/styles/` · `public/styles/` | CSS Modules · global styles; the colors (dark and light mode, chosen by `src/util/theme.js`), widths and gaps of the whole site are at the top of `styles.css` |
 | `public/images/` | Images |
 | `public/favicon.svg` | Icon in the browser tab; `favicon.ico` (16, 32 and 48 pixels) and `apple-touch-icon.png` (180 pixels, square) are drawn from it |
 | `docker/Caddyfile` | Web server: headers, caching, redirects and 404 page |
 
 ## Adding an article
 
-1. Write the text in `src/data/articles/<DD_MM_YYYY>.md` and put its images in `public/images/`, as WebP up to 1600 pixels wide. Code blocks are highlighted during the build. Mark a transparent image with white text as `![Alt](image.svg "dark")`, so that it keeps a dark background in light mode.
+1. Write the text in `src/data/articles/<DD_MM_YYYY>.md` and put its images in `public/images/`, as WebP up to 1600 pixels wide. Code blocks are highlighted during the build. If an image is made for a dark background, save a version with dark text next to it as `<name>_light.<ending>` and write `![Alt](image.svg "light version")`; light mode then shows that one.
 2. Import the file in `src/data/ArticleData.js` and add an entry at the top of the list. Its `id` (`YYYY-MM-DD`) becomes the URL: `/articles/<id>`. In a `title` such as "Topic: Details", the details become the subtitle of the link preview image. Its `metaDescription` (up to about 155 characters) is the text shown in search results and on the articles page.
 3. Run `npm run build`. It generates the link preview image in `public/images/previews/` and updates `public/rss.xml` and `public/sitemap.xml`; commit all three.
 
