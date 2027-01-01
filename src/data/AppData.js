@@ -52,7 +52,7 @@ const appCategories = [
     apps: [
       {
         name: "Storyframe",
-        webApp: "https://screenshots.linkandreas.de",
+        webApp: "https://storyframe.linkandreas.de",
         icon: storyframeIcon,
         description: "Turns raw app screenshots into App Store screenshots, for every device and language.",
       },
