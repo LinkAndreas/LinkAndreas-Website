@@ -3,7 +3,6 @@
   max-width: 800px;
 }
 
-/* The long German title has to fit on phones. */
 .legalPage h1 {
   font-size: min(2em, 7.6vw);
   padding-bottom: 8px;
@@ -43,10 +42,4 @@
 .legalPage a:focus-visible {
   outline: 2px solid white;
   outline-offset: 3px;
-}
-
-.legalPage section {
-  margin-top: 56px;
-  padding-top: 48px;
-  border-top: 1px solid #262626;
 }
